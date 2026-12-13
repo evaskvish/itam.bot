@@ -47,4 +47,5 @@ Menu Button). Точный пункт меню зависит от способ�
 в `ITAM_ADMIN_TELEGRAM_IDS` в `.env` (JSON-массив, например `[123456789]`) и
 перезапустите Compose. Реальный токен бота никому не отправляйте.
 
-Подробнее о frontend-разработке и API: [frontend/README.md](./frontend/README.md).
+Подробнее о frontend-разработке и дизайне: [frontend/README.md](./frontend/README.md).
+Подробнее о backend-разработке и API:[itam-backend/README.md](./itam-backend/README.md)
