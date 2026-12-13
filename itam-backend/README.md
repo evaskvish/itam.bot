@@ -4,36 +4,24 @@
 
 Python3.14 · FastAPI · PostgreSQL17 · SQLAlchemy2 · Alembic. Интерфейс и production-интеграции не создавались. Точные итоги проверки и ограничения: [STATUS](docs/STATUS.md).
 
-Успешная проверка Docker Compose и текущее состояние: [DOCKER_CHECK](docs/DOCKER_CHECK.md). Комплект публичного демо: [PUBLIC_DEMO](docs/PUBLIC_DEMO.md).
+Локальный Docker-стек frontend + backend описан только в корневом [`compose.yaml`](../compose.yaml) и настраивается корневым `.env`; не запускайте отдельный Compose из backend-каталога. Комплект публичного демо остаётся отдельной конфигурацией: [PUBLIC_DEMO](docs/PUBLIC_DEMO.md).
 
-## Быстрый локальный запуск через Docker
+## Локальный Docker-стек
 
-Нужен работающий Docker Engine/Compose. Если Compose установлен отдельным бинарником, замените `docker compose` на `docker-compose`. `.env.example` не содержит секретов.
+Нужен работающий Docker Engine/Compose. Из корня репозитория запустите весь стек:
 
-```sh
-cp .env.example .env
+```powershell
+docker compose --env-file .env up --build -d
+curl http://localhost:8001/ready
 ```
 
-Заполните `.env`:
+Корневой Compose ждёт PostgreSQL, выполняет миграции и demo seed, затем запускает API и frontend. Frontend доступен на `http://localhost:8000`, API напрямую — на `http://localhost:8001`, БД хранит данные в именованном volume. Для остановки из корня репозитория используйте `docker compose --env-file .env down` (без `-v`, чтобы сохранить данные).
 
-- `ITAM_DB_PASSWORD`: новый случайный пароль из URL-safe символов; используется Compose.
-- `ITAM_BOT_TOKEN`: токен **тестового** Telegram-бота, привязанного к вашей Mini App.
-- `ITAM_ADMIN_TELEGRAM_IDS`: JSON-массив Telegram ID организаторов, например `[123456789]`.
-- `ITAM_CORS_ORIGINS`: JSON-массив точных адресов командного frontend.
-
-```sh
-docker compose up --build -d
-docker compose run --rm api python -m itam.seed
-curl http://localhost:8000/ready
-```
-
-Compose ждёт PostgreSQL, выполняет миграции отдельным контейнером и запускает API. Снаружи доступен только `127.0.0.1:8000`; БД использует именованный volume. Для остановки `docker compose down` (без `-v`, чтобы сохранить данные).
-
-[Swagger](http://localhost:8000/docs) · [OpenAPI](http://localhost:8000/openapi.json) · [Зафиксированный контракт](docs/openapi.json).
+[Swagger](http://localhost:8001/docs) · [OpenAPI](http://localhost:8001/openapi.json) · [Зафиксированный контракт](docs/openapi.json).
 
 Seed разрешён только в `demo/test`, воспроизводим и помечен `[ДЕМО]`. Синтетические персоны не имеют bearer-сессий; получить сессию можно только через подписанный Telegram initData. Реальный каталог/ссылки/менторы пока не предоставлены.
 
-Для показа чекина после перерыва: `docker compose exec api python -m itam.seed --refresh-checkin`. Подробности и ограничения: [демонстрационные данные](docs/DEMO_DATA.md).
+Для повторной подготовки чекина запускайте из корня репозитория: `docker compose --env-file .env exec api python -m itam.seed --refresh-checkin`. Подробности и ограничения: [демонстрационные данные](docs/DEMO_DATA.md).
 
 Альтернативный деплой с внешним PostgreSQL и переменной `PORT`: [PaaS](docs/PAAS.md), `.env.paas.example`. VPS с Caddy остаётся отдельным вариантом.
 

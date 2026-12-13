@@ -1,0 +1,133 @@
+name: itam-bot-local
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: itam
+      POSTGRES_PASSWORD: ${ITAM_DB_PASSWORD:?Copy .env.example to .env first}
+      POSTGRES_DB: itam
+    volumes:
+      - itam_bot_db_data:/var/lib/postgresql/data
+    networks:
+      local_app:
+        ipv4_address: 172.30.90.4
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U itam -d itam"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build:
+      context: ./itam-backend
+      target: runtime
+    environment:
+      ITAM_ENVIRONMENT: demo
+      ITAM_DATABASE_URL: postgresql+psycopg://itam:${ITAM_DB_PASSWORD}@db:5432/itam
+    networks:
+      - local_app
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+
+  seed:
+    build:
+      context: ./itam-backend
+      target: runtime
+    environment:
+      ITAM_ENVIRONMENT: demo
+      ITAM_DATABASE_URL: postgresql+psycopg://itam:${ITAM_DB_PASSWORD}@db:5432/itam
+    networks:
+      - local_app
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["python", "-m", "itam.seed"]
+    restart: "no"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+
+  api:
+    build:
+      context: ./itam-backend
+      target: runtime
+    env_file: .env
+    environment:
+      ITAM_ENVIRONMENT: demo
+      ITAM_DATABASE_URL: postgresql+psycopg://itam:${ITAM_DB_PASSWORD}@db:5432/itam
+      ITAM_CORS_ORIGINS: ${ITAM_CORS_ORIGINS}
+    command:
+      - uvicorn
+      - itam.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --no-access-log
+      - --proxy-headers
+      - --forwarded-allow-ips
+      - 172.30.90.2
+    ports:
+      - "127.0.0.1:${ITAM_API_PORT:-8001}:8000"
+    networks:
+      local_app:
+        ipv4_address: 172.30.90.3
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 20s
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+
+  web:
+    build:
+      context: ./frontend
+      target: runtime
+    ports:
+      - "127.0.0.1:${ITAM_FRONTEND_PORT:-8000}:80"
+    networks:
+      local_app:
+        ipv4_address: 172.30.90.2
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: ["tunnel"]
+    command: ["tunnel", "--no-autoupdate", "--url", "http://web:80"]
+    networks:
+      - local_app
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  local_app:
+    ipam:
+      config:
+        - subnet: 172.30.90.0/28
+
+volumes:
+  itam_bot_db_data:

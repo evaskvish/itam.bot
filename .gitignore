@@ -1,0 +1,31 @@
+# Local secrets and environment-specific configuration
+.env
+.env.*
+!.env.example
+!**/.env.example
+!**/.env.public.example
+
+# JavaScript dependencies and generated output
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/coverage/
+**/*.tsbuildinfo
+
+# Python environments, bytecode, and test output
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+
+# Local tooling
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+TZ_ITAM_BOT.pdf
+ITAM_BOT_Дизайн_для_команды.pptx
