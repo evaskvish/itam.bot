@@ -1,4 +1,4 @@
-/** Синтетические карточки для визуального preview без Telegram-сессии. */
+/** Подготовленные данные с реальными названиями/ссылками ITAM для preview без Telegram-сессии. */
 import type { Activity, Member, Mentor, ServiceCard } from './types'
 
 function futureDate(days: number, hour: number) {
@@ -62,29 +62,29 @@ function activity(
 }
 
 export const demoActivities: Activity[] = [
-  activity(1, 'Открытая встреча сообщества', 'Знакомимся, делимся идеями и находим людей по интересам.', 'event', 'open', ['community', 'beginner'], 1, 18, 'Коворкинг ITAM', null),
-  activity(2, 'Мастерская Python', 'Собери своего первого Telegram-бота за один вечер.', 'event', 'one_click', ['python', 'beginner'], 2, 19, 'Аудитория 420', 8),
-  activity(3, 'Ночь прототипов', 'Собери команду и преврати идею в первый кликабельный прототип.', 'event', 'application', ['team', 'design'], 4, 17, 'Коворкинг ITAM', 12),
-  activity(4, 'Практикум по данным', 'Исследуем открытые данные и рассказываем историю через цифры.', 'course', 'application', ['data', 'analytics'], 6, 18, 'Онлайн', 16),
-  activity(5, 'Клуб настольных игр', 'Неформальный вечер, новые знакомства и немного здоровой конкуренции.', 'club', 'one_click', ['social', 'community'], 3, 19, 'Коворкинг ITAM', 5),
-  activity(6, 'Дизайн интерфейсов', 'Разберём, как из хорошей идеи получается понятный продукт.', 'course', 'one_click', ['design', 'product'], 8, 18, 'Аудитория 318', 20),
-  activity(7, 'Frontend без паники', 'Встреча для тех, кто хочет разобраться в современном вебе.', 'club', 'open', ['frontend', 'beginner'], 5, 17, 'Онлайн', null),
+  activity(1, 'Клубные дни ITAM (Открытая встреча)', 'Знакомимся с клубами IT at MISIS, делимся идеями и находим команду по интересам.', 'event', 'open', ['community', 'beginner'], 1, 18, 'Коворкинг ITAM', null),
+  activity(2, 'Встреча Хакатон-клуба', 'Разбор кейсов от IT-компаний, подготовка к хакатонам и сбор команд.', 'event', 'one_click', ['python', 'beginner'], 2, 19, 'Аудитория Б-420', 8),
+  activity(3, 'Вайбатон ITAM', 'Внутренний хакатон сообщества: собери команду и преврати идею в рабочий прототип.', 'event', 'application', ['team', 'design'], 4, 17, 'Коворкинг ITAM', 12),
+  activity(4, 'Курс AI Knowledge Club: ML & DL', 'Практический курс от студентов для студентов по машинному и глубокому обучению.', 'course', 'application', ['data', 'analytics'], 6, 18, 'Онлайн', 16),
+  activity(5, 'GameDev клуб ITAM', 'Встреча разработчиков игр и участников геймджемов: питчи, движки и арт.', 'club', 'one_click', ['social', 'community'], 3, 19, 'Коворкинг ITAM', 5),
+  activity(6, 'Курс по продуктовому дизайну', 'Разбираем реальные продуктовые кейсы, UX-исследования и интерфейсы с Дизайн-клубом.', 'course', 'one_click', ['design', 'product'], 8, 18, 'Аудитория Б-318', 20),
+  activity(7, 'ACM клуб: алгоритмы и задачи', 'Спортивное программирование, разбор алгоритмов и подготовка к техсобеседованиям.', 'club', 'open', ['frontend', 'beginner'], 5, 17, 'Онлайн', null),
 ]
 
 export const demoServices: ServiceCard[] = [
-  { id: 1, title: 'Студенческие клубы', description: 'Комьюнити по интересам, в которых идеи превращаются в проекты и знакомства.', url: null, kind: 'clubs', synthetic: true },
-  { id: 2, title: 'Коворкинг', description: 'Пространство, где можно работать над проектом и встретить единомышленников.', url: null, kind: 'coworking', synthetic: true },
-  { id: 3, title: 'База знаний', description: 'Подборка полезных материалов и ресурсов от участников ITAM.', url: null, kind: 'knowledge', synthetic: true },
+  { id: 1, title: 'Клубы и направления ITAM', description: 'Хакатон-клуб, Дизайн-клуб, AI Knowledge Club, GameDev, ACM, CTF и РобоЛаба на itatmisis.ru.', url: 'https://itatmisis.ru', kind: 'clubs', synthetic: false },
+  { id: 2, title: 'Telegram-канал ITAM MISIS', description: 'Анонсы мероприятий, запуски курсов и новости сообщества (@itatmisis).', url: 'https://t.me/itatmisis', kind: 'coworking', synthetic: false },
+  { id: 3, title: 'Портал и база знаний ITAM', description: 'Полезные материалы, гайды и программа менторства ITAM.Alumni (info.itatmisis.ru).', url: 'https://info.itatmisis.ru', kind: 'knowledge', synthetic: false },
 ]
 
 export const demoMentors: Mentor[] = [
-  { id: 1, display_name: 'Наставник по Python', bio: 'Помогу сделать первые шаги в backend-разработке и собрать портфолио.', specialization: 'python', available: true, synthetic: true },
-  { id: 2, display_name: 'Наставник по дизайну', bio: 'Обсудим интерфейсы, продуктовый подход и путь в UX/UI.', specialization: 'design', available: true, synthetic: true },
-  { id: 3, display_name: 'Наставник по данным', bio: 'Подскажу, как подступиться к анализу данных и первым проектам.', specialization: 'data', available: false, synthetic: true },
+  { id: 1, display_name: 'Наставник ITAM.Alumni (Python)', bio: 'Выпускник МИСИС: помогу с backend-разработкой, пет-проектами и подготовкой к собеседованию.', specialization: 'python', available: true, synthetic: true },
+  { id: 2, display_name: 'Наставник ITAM.Alumni (Дизайн)', bio: 'Обсудим продуктовый дизайн, портфолио и развитие в UX/UI.', specialization: 'design', available: true, synthetic: true },
+  { id: 3, display_name: 'Наставник ITAM.Alumni (ML / Data)', bio: 'Подскажу по карьерному треку в ML, mock-interview и выбору курсов AI Knowledge Club.', specialization: 'data', available: false, synthetic: true },
 ]
 
 export const demoMembers: Member[] = [
-  { id: 1, first_name: 'Аня', university: 'НИТУ МИСИС', faculty: 'ИТ', bio: 'Ищу команду для первого хакатона. Интересуюсь frontend и продуктом.' },
-  { id: 2, first_name: 'Марк', university: 'НИТУ МИСИС', faculty: 'Информационные технологии', bio: 'Делаю проекты на Python, люблю делиться знаниями и знакомиться.' },
-  { id: 3, first_name: 'Даша', university: 'НИТУ МИСИС', faculty: 'Цифровые кафедры', bio: 'Учусь дизайну интерфейсов, ищу вдохновение и единомышленников.' },
+  { id: 1, first_name: 'Аня', university: 'НИТУ МИСИС', faculty: 'ИКН', bio: 'Ищу команду на Вайбатон в Хакатон-клубе. Интересуюсь frontend и продуктом.' },
+  { id: 2, first_name: 'Марк', university: 'НИТУ МИСИС', faculty: 'ИКН', bio: 'Участвую в ACM и AI Knowledge Club, пишу на Python и люблю делиться опытом.' },
+  { id: 3, first_name: 'Даша', university: 'НИТУ МИСИС', faculty: 'Цифровые кафедры', bio: 'Занимаюсь в Дизайн-клубе ITAM, ищу единомышленников для пет-проектов.' },
 ]

@@ -32,20 +32,23 @@ from itam.models import (
 )
 
 ACTIVITIES = (
-    ("Открытая встреча сообщества", "event", "open", ("social", "beginner"), 0),
-    ("Мастерская Python", "event", "one_click", ("python", "grow", "beginner"), 4),
-    ("Командный прототип", "event", "application", ("team", "design"), 6),
-    ("Практикум по данным", "course", "application", ("data", "grow"), 8),
-    ("Клуб настольных игр", "club", "one_click", ("social", "team"), 3),
-    ("Дизайн интерфейсов", "course", "one_click", ("design", "beginner"), 10),
-    ("Разговорный клуб", "club", "open", ("social", "explore"), 5),
-    ("Демонстрация проектов", "event", "open", ("team", "explore"), -2),
-    ("Мастерская идей", "event", "application", ("team", "beginner"), 12),
+    ("Клубные дни ITAM (Открытая встреча)", "event", "open", ("social", "beginner"), 0),
+    ("Встреча Хакатон-клуба", "event", "one_click", ("python", "grow", "beginner"), 4),
+    ("Вайбатон ITAM", "event", "application", ("team", "design"), 6),
+    ("Курс AI Knowledge Club: ML & DL", "course", "application", ("data", "grow"), 8),
+    ("GameDev клуб ITAM", "club", "one_click", ("social", "team"), 3),
+    ("Курс по продуктовому дизайну", "course", "one_click", ("design", "beginner"), 10),
+    ("CTF клуб ITAM", "club", "open", ("social", "explore"), 5),
+    ("Погружение ITAM: демо проектов", "event", "open", ("team", "explore"), -2),
+    ("ACM клуб: разбор алгоритмов", "event", "application", ("team", "beginner"), 12),
 )
+
+CHECKIN_DEMO_SUMMARY = "Знакомство с клубами и возможностями IT at MISIS."
+CHECKIN_DEMO_DESCRIPTION = "Открытая встреча сообщества ITAM. Подготовленный сценарий для показа записи и чекина."
 
 
 def demo_title(title: str) -> str:
-    return f"[ДЕМО] {title}"
+    return title
 
 
 def seed(db: Session) -> None:
@@ -62,13 +65,13 @@ def seed(db: Session) -> None:
         start = now + timedelta(days=days, minutes=-15 if days == 0 else 0)
         activity = Activity(
             title=demo_title(title),
-            summary="Синтетический пример для демонстрации возможностей.",
-            description="Демонстрационная активность. Не является реальным анонсом или записью.",
+            summary=CHECKIN_DEMO_SUMMARY,
+            description=CHECKIN_DEMO_DESCRIPTION,
             kind=kind,
             participation=participation,
             status="published",
-            capacity=1 if title == "Мастерская Python" else 20,
-            location="Демонстрационная площадка",
+            capacity=1 if title == "Встреча Хакатон-клуба" else 20,
+            location="Коворкинг ITAM (НИТУ МИСИС)",
             online=False,
             tags=[ActivityTag(tag=tag) for tag in tags],
         )
@@ -104,15 +107,15 @@ def seed(db: Session) -> None:
 
     personas = {}
     for telegram_id, name in (
-        (-1001, "[ДЕМО] Новый участник"),
-        (-1002, "[ДЕМО] Активный участник"),
+        (-1001, "Новый участник"),
+        (-1002, "Активный участник"),
     ):
         persona = db.scalar(select(User).where(User.telegram_id == telegram_id))
         if persona is None:
             persona = User(
                 telegram_id=telegram_id,
                 first_name=name,
-                bio="Синтетический профиль. Вход через Telegram невозможен.",
+                bio="Подготовленный профиль участника (вход через Telegram отключён).",
                 is_public=telegram_id == -1002,
             )
             if telegram_id == -1002:
@@ -122,10 +125,10 @@ def seed(db: Session) -> None:
         personas[telegram_id] = persona
     active = personas[-1002]
     for title, status in (
-        ("Мастерская Python", "confirmed"),
-        ("Командный прототип", "pending"),
-        ("Практикум по данным", "rejected"),
-        ("Мастерская идей", "cancelled"),
+        ("Встреча Хакатон-клуба", "confirmed"),
+        ("Вайбатон ITAM", "pending"),
+        ("Курс AI Knowledge Club: ML & DL", "rejected"),
+        ("ACM клуб: разбор алгоритмов", "cancelled"),
     ):
         activity = activities[title]
         registration = db.scalar(
@@ -144,14 +147,14 @@ def seed(db: Session) -> None:
                 Answer(
                     registration_id=registration.id,
                     question_id=activity.questions[0].id,
-                    value="[ДЕМО] Синтетический ответ участника для показа состояния заявки.",
+                    value="Хочу участвовать и развиваться в клубах ITAM.",
                 )
             )
-    planned = activities["Клуб настольных игр"]
+    planned = activities["GameDev клуб ITAM"]
     if db.get(Plan, (active.id, planned.id)) is None:
         db.add(Plan(user_id=active.id, activity_id=planned.id))
 
-    historic = activities["Демонстрация проектов"].sessions[0]
+    historic = activities["Погружение ITAM: демо проектов"].sessions[0]
     attendance = db.scalar(
         select(Attendance).where(
             Attendance.user_id == active.id,
@@ -176,25 +179,40 @@ def seed(db: Session) -> None:
             )
         )
 
-    for title, kind in (
-        ("Студенческие клубы", "clubs"),
-        ("Коворкинги", "coworking"),
-        ("База знаний сообщества", "knowledge"),
+    for title, kind, url, description in (
+        (
+            "Клубы и направления ITAM",
+            "clubs",
+            "https://itatmisis.ru",
+            "Хакатон-клуб, Дизайн-клуб, AI Knowledge Club, GameDev, ACM, CTF и РобоЛаба на itatmisis.ru.",
+        ),
+        (
+            "Telegram-канал ITAM MISIS",
+            "coworking",
+            "https://t.me/itatmisis",
+            "Официальные анонсы, запуски курсов и события сообщества (@itatmisis).",
+        ),
+        (
+            "Портал и бот ITAM",
+            "knowledge",
+            "https://info.itatmisis.ru",
+            "База знаний, программа менторства ITAM.Alumni и бот @itatmisis_bot.",
+        ),
     ):
         if db.scalar(select(ServiceCard.id).where(ServiceCard.title == demo_title(title))) is None:
             db.add(
                 ServiceCard(
                     title=demo_title(title),
                     kind=kind,
-                    url=None,
-                    synthetic=True,
-                    description="Синтетическая справочная карточка; реальная ссылка не подтверждена.",
+                    url=url,
+                    synthetic=False,
+                    description=description,
                 )
             )
     for name, specialization, available in (
-        ("Демо-наставник А", "python", True),
-        ("Демо-наставник Б", "design", False),
-        ("Демо-наставник В", "data", True),
+        ("Наставник ITAM.Alumni (Python)", "python", True),
+        ("Наставник ITAM.Alumni (Дизайн)", "design", False),
+        ("Наставник ITAM.Alumni (ML/Data)", "data", True),
     ):
         if db.scalar(select(Mentor.id).where(Mentor.display_name == name)) is None:
             db.add(
@@ -203,13 +221,13 @@ def seed(db: Session) -> None:
                     specialization=specialization,
                     available=available,
                     synthetic=True,
-                    bio="Вымышленный профиль для демонстрации интерфейса.",
+                    bio="Профиль программы менторства ITAM.Alumni (подготовленные данные для показа).",
                 )
             )
     db.flush()
 
 
-CHECKIN_DEMO_TITLE = demo_title("Открытая встреча сообщества")
+CHECKIN_DEMO_TITLE = demo_title("Клубные дни ITAM (Открытая встреча)")
 
 
 def refresh_checkin_session(db: Session, *, now: datetime | None = None) -> ActivitySession:
@@ -234,8 +252,8 @@ def refresh_checkin_session(db: Session, *, now: datetime | None = None) -> Acti
         activity.status != "published"
         or activity.kind != "event"
         or activity.participation != "open"
-        or not activity.summary.startswith("Синтетический пример")
-        or not activity.description.startswith("Демонстрационная активность.")
+        or activity.summary != CHECKIN_DEMO_SUMMARY
+        or activity.description != CHECKIN_DEMO_DESCRIPTION
     ):
         raise RuntimeError("Check-in refresh requires the unchanged, published synthetic activity")
     existing = db.scalar(

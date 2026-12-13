@@ -8,7 +8,7 @@
 Исходники и актуальный sanitized архив находятся в outputs/itam-backend и outputs/itam-backend.zip. Локальные .env/секреты/кэш исключены из архива.
 
 ## Следующий этап
-Пользователь подтвердил, что бот/домен/хостинг/frontend ещё не готовы. Сначала выбрать инфраструктуру и получить тестового бота, точный HTTPS origin frontend и подтверждённый контент. Для VPS см. PUBLIC_DEMO.md и .env.public.example; для PaaS — PAAS.md и .env.paas.example, отдельная release-миграция. Публичный deploy и реальные Telegram mobile/desktop/CORS ещё не выполнялись. Не выдавать локальный smoke за такую проверку.
+Сначала выбрать инфраструктуру, получить тестового бота и точный HTTPS origin frontend. По условиям кейса (`кейс.pdf`, стр. 3) для демо разрешены фиктивные/подготовленные данные — блок по «подтверждённому реальному контенту» снят. Для VPS см. PUBLIC_DEMO.md и .env.public.example; для PaaS — PAAS.md и .env.paas.example, отдельная release-миграция. Публичный deploy и реальные Telegram mobile/desktop/CORS ещё не выполнялись. Не выдавать локальный smoke за такую проверку.
 
 Для Docker из workspace: `set -a; source work/docker-runtime.env; set +a`. В каталоге исходников: `docker compose -p itam-demo exec -T api python -m itam.seed --refresh-checkin`. Остановка без потери данных: `docker compose -p itam-demo down` без -v; VM: `colima -p itam-demo stop`.
 

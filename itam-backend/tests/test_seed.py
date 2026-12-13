@@ -52,7 +52,7 @@ def test_seed_scenarios_are_idempotent_and_preserve_existing_state(db):
     active = db.scalar(select(User).where(User.telegram_id == -1002))
     newcomer = db.scalar(select(User).where(User.telegram_id == -1001))
     assert active is not None and newcomer is not None
-    assert active.first_name.startswith("[ДЕМО]") and active.is_public
+    assert active.first_name == "Активный участник" and active.is_public
     assert not newcomer.is_public and not newcomer.interests
     assert count(db, AuthSession) == 0 and count(db, CheckinToken) == 0
     assert set(db.scalars(select(Registration.status)).all()) == {
@@ -61,7 +61,7 @@ def test_seed_scenarios_are_idempotent_and_preserve_existing_state(db):
         "rejected",
         "cancelled",
     }
-    full = db.scalar(select(Activity).where(Activity.title == demo_title("Мастерская Python")))
+    full = db.scalar(select(Activity).where(Activity.title == demo_title("Встреча Хакатон-клуба")))
     assert full is not None and full.capacity == 1
     assert (
         db.scalar(
@@ -76,10 +76,10 @@ def test_seed_scenarios_are_idempotent_and_preserve_existing_state(db):
     )
     now = datetime.now(UTC)
     current = db.scalar(
-        select(Activity).where(Activity.title == demo_title("Открытая встреча сообщества"))
+        select(Activity).where(Activity.title == demo_title("Клубные дни ITAM (Открытая встреча)"))
     )
     completed = db.scalar(
-        select(Activity).where(Activity.title == demo_title("Демонстрация проектов"))
+        select(Activity).where(Activity.title == demo_title("Погружение ITAM: демо проектов"))
     )
     assert current is not None and completed is not None
     assert current.sessions[0].checkin_opens_at <= now < current.sessions[0].checkin_closes_at
@@ -91,7 +91,7 @@ def test_seed_scenarios_are_idempotent_and_preserve_existing_state(db):
     assert award.user_id == attendance.user_id == active.id
     assert set(db.scalars(select(Mentor.available)).all()) == {True, False}
     assert set(db.scalars(select(ServiceCard.kind)).all()) == {"clubs", "coworking", "knowledge"}
-    assert all(card.synthetic for card in db.scalars(select(ServiceCard)).all())
+    assert all(card.url and not card.synthetic for card in db.scalars(select(ServiceCard)).all())
     original_dates = [
         session.starts_at
         for activity in db.scalars(select(Activity).order_by(Activity.id)).all()
@@ -100,12 +100,12 @@ def test_seed_scenarios_are_idempotent_and_preserve_existing_state(db):
     pending = db.scalar(select(Registration).where(Registration.status == "pending"))
     pending.status = "rejected"
     answer = db.scalar(select(Answer).where(Answer.registration_id == pending.id))
-    answer.value = "[ДЕМО] Edited answer is preserved"
+    answer.value = "Edited answer is preserved"
     db.flush()
     seed(db)
     db.flush()
     assert {model.__name__: count(db, model) for model in models} == initial
-    assert pending.status == "rejected" and answer.value == "[ДЕМО] Edited answer is preserved"
+    assert pending.status == "rejected" and answer.value == "Edited answer is preserved"
     assert [
         session.starts_at
         for activity in db.scalars(select(Activity).order_by(Activity.id)).all()
