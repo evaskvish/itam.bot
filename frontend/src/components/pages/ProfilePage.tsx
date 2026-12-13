@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { ArrowUpRight, CalendarDays, Check, CheckCircle2, Flame, LogOut, Sparkles, TicketCheck, Users } from 'lucide-react'
-import { registrationLabel, russianPlural } from '../../utils'
+import { ArrowUpRight, Award, CalendarDays, Check, CheckCircle2, Flame, LockKeyhole, LogOut, Medal, Sparkles, TicketCheck, Trophy, Users } from 'lucide-react'
+import { mentorRequestLabel, registrationLabel, russianPlural } from '../../utils'
 import { formatDate } from '../../ui-formatters'
-import type { Profile, AttendancePassport, Registration, ScheduleItem, Attendance, MentorRequest } from '../../types'
+import type { Profile, AttendancePassport, Activity, Registration, ScheduleItem, Attendance, MentorRequest } from '../../types'
 import type { Connection, ProfileChanges } from '../../app-types'
 
 export function ProfilePage({
@@ -18,6 +18,7 @@ export function ProfilePage({
   editing,
   onEdit,
   registrations,
+  activities,
   schedule,
   attendance,
   mentorRequests,
@@ -37,6 +38,7 @@ export function ProfilePage({
   editing: boolean
   onEdit: () => void
   registrations: Registration[]
+  activities: Activity[]
   schedule: ScheduleItem[]
   attendance: Attendance[]
   mentorRequests: MentorRequest[]
@@ -84,22 +86,23 @@ export function ProfilePage({
         </section>
       )}
       <div className="passport-grid">
-        <article className="passport-card passport-xp"><span className="passport-label"><Flame size={16} /> XP УЧАСТИЯ</span><strong>{passport?.xp ?? 0}<small>xp</small></strong><span>За реальные чекины на событиях</span><div className="xp-decoration">+</div></article>
+        <article className="passport-card passport-xp"><span className="passport-label"><Flame size={16} /> XP УЧАСТИЯ</span><strong>{passport?.xp ?? 0}<small>xp</small></strong><span>За реальные чекины на событиях</span><div className="xp-decoration passport-3d-accent"><Sparkles size={35} /></div></article>
         <article className="passport-card passport-visits"><span className="passport-label"><CheckCircle2 size={16} /> ПОСЕЩЕНИЯ</span><strong>{passport?.attendance_count ?? 0}</strong><span>Встреч, на которых ты был</span><div className="visit-stamps">{Array.from({ length: Math.min(passport?.attendance_count ?? 0, 6) }).map((_, index) => <span key={index}><Check size={11} /></span>)}</div></article>
-        <article className="passport-card passport-plans"><span className="passport-label"><CalendarDays size={16} /> В ПЛАНАХ</span><strong>{planCount}</strong><span>Историй, которые ещё впереди</span><div className="plans-decoration">→</div></article>
+        <article className="passport-card passport-plans"><span className="passport-label"><CalendarDays size={16} /> В ПЛАНАХ</span><strong>{planCount}</strong><span>Историй, которые ещё впереди</span><div className="plans-decoration passport-3d-accent"><CalendarDays size={31} /></div></article>
       </div>
       <section className="passport-stickers">
         <div><div className="eyebrow">КОЛЛЕКЦИЯ УЧАСТИЯ</div><h2>Стикеры сообщества</h2><p>Открываются за чекины — это памятные отметки, а не оценка навыков.</p></div>
         <div className="sticker-list">
           {[1, 3, 5].map((threshold, index) => {
+            const StickerIcon = [Medal, Award, Trophy][index]
             const unlocked = (passport?.attendance_count ?? 0) >= threshold
             return <div className={`passport-sticker ${unlocked ? 'passport-sticker-unlocked' : ''}`} key={threshold} aria-label={`${threshold} посещений: ${unlocked ? 'открыт' : 'закрыт'}`}>
-              <span>{unlocked ? ['✦', '✳', '★'][index] : '🔒'}</span><strong>{russianPlural(threshold, ['чекин', 'чекина', 'чекинов'])}</strong><small>{unlocked ? 'Открыт' : 'Ещё впереди'}</small>
+              <span className="passport-sticker-icon">{unlocked ? <StickerIcon size={24} strokeWidth={1.8} /> : <LockKeyhole size={21} strokeWidth={1.8} />}</span><strong>{russianPlural(threshold, ['чекин', 'чекина', 'чекинов'])}</strong><small>{unlocked ? 'Открыт' : 'Ещё впереди'}</small>
             </div>
           })}
         </div>
       </section>
-      <div className="passport-note"><span className="note-star">✳</span><p><strong>Это паспорт участия, а не навыков.</strong> XP показывает, что ты был частью сообщества. Он не подтверждает компетенции и не заменяет оценку знаний.</p></div>
+      <div className="passport-note"><span className="note-star"><Sparkles size={17} /></span><p><strong>Это паспорт участия, а не навыков.</strong> XP показывает, что ты был частью сообщества. Он не подтверждает компетенции и не заменяет оценку знаний.</p></div>
       <div className="profile-actions">
         <button className="profile-action-card" onClick={onCheckin}><span className="profile-action-icon"><TicketCheck size={18} /></span><span><strong>Отметить посещение</strong><small>Введи код или сканируй QR</small></span><ArrowUpRight size={17} /></button>
         {connection === 'telegram' && <button className="profile-action-card" onClick={onOpenOrganizer}><span className="profile-action-icon"><Users size={18} /></span><span><strong>Кабинет организатора</strong><small>Управление активностями и заявками</small></span><ArrowUpRight size={17} /></button>}
@@ -110,9 +113,9 @@ export function ProfilePage({
         {activityLoading ? <p>Загружаем историю…</p> : (
           <>
             <details><summary>Расписание · {schedule.length}</summary>{schedule.map((item) => <button className="history-row" key={item.session_id} onClick={() => onOpenActivity(item.activity.id)}><span>{formatDate(item.starts_at)}</span><strong>{item.activity.title}</strong></button>)}</details>
-            <details><summary>Регистрации · {registrations.length}</summary>{registrations.map((item) => <div className="history-row" key={item.id}><button onClick={() => onOpenActivity(item.activity_id)}><strong>{item.activity_id}</strong><span>{registrationLabel(item.status) || item.status}</span></button>{item.status === 'pending' && <button className="text-link" onClick={() => onOpenActivity(item.activity_id)}>Изменить ответы</button>}</div>)}</details>
+            <details><summary>Регистрации · {registrations.length}</summary>{registrations.map((item) => <div className="history-row" key={item.id}><button onClick={() => onOpenActivity(item.activity_id)}><strong>{activities.find((activity) => activity.id === item.activity_id)?.title ?? 'Активность недоступна'}</strong><span>{registrationLabel(item.status) || item.status}</span></button>{item.status === 'pending' && <button className="text-link" onClick={() => onOpenActivity(item.activity_id)}>Изменить ответы</button>}</div>)}</details>
             <details><summary>История посещений · {attendance.length}</summary>{attendance.map((item) => <div className="history-row" key={item.id}><span>{formatDate(item.created_at)}</span><strong>+{item.xp_awarded} XP</strong></div>)}</details>
-            <details><summary>Запросы к менторам · {mentorRequests.length}</summary>{mentorRequests.map((item) => <div className="history-row" key={item.id}><span>{item.message}</span><strong>{item.status === 'submitted' ? 'На рассмотрении' : item.status}</strong>{item.status === 'submitted' && <button className="text-link" onClick={() => onCancelRequest(item.id)}>Отменить</button>}</div>)}</details>
+            <details><summary>Запросы к менторам · {mentorRequests.length}</summary>{mentorRequests.map((item) => <div className="history-row" key={item.id}><span>{item.message}</span><strong>{mentorRequestLabel(item.status)}</strong>{item.status === 'submitted' && <button className="text-link" onClick={() => onCancelRequest(item.id)}>Отменить</button>}</div>)}</details>
           </>
         )}
       </section>

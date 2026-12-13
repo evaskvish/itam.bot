@@ -126,6 +126,7 @@ export function useAppController() {
   const [search, setSearch] = useState('')
   const [searchInput, setSearchInput] = useState('')
   const [toast, setToast] = useState('')
+  const [toastMascot, setToastMascot] = useState(false)
   const toastTimer = useRef<number | null>(null)
   const [mentorMessage, setMentorMessage] = useState('')
   const [mentorTarget, setMentorTarget] = useState<Mentor | null | undefined>(undefined)
@@ -190,11 +191,13 @@ export function useAppController() {
     }
   }
 
-  const showToast = useCallback((message: string) => {
+  const showToast = useCallback((message: string, withMascot = false) => {
     setToast(message)
+    setToastMascot(withMascot)
     if (toastTimer.current !== null) window.clearTimeout(toastTimer.current)
     toastTimer.current = window.setTimeout(() => {
       setToast('')
+      setToastMascot(false)
       toastTimer.current = null
     }, 3400)
   }, [])
@@ -810,7 +813,7 @@ export function useAppController() {
       if (window.Telegram?.WebApp?.isVersionAtLeast?.('6.1')) {
         window.Telegram.WebApp.HapticFeedback?.notificationOccurred('success')
       }
-      showToast(`Посещение отмечено · +${result.xp_awarded} XP`)
+      showToast(`Ура! Чекин засчитан · +${result.xp_awarded} XP`, true)
       const updatedPassport = await getPassport(accessToken)
       setPassport(updatedPassport)
     } catch (error) {
@@ -898,7 +901,7 @@ export function useAppController() {
     previewRegistrations, directoryTab, setDirectoryTab, selectedActivity, setSelectedActivity,
     kindFilter, setKindFilter, participationFilter, setParticipationFilter,
     plannedOnly, setPlannedOnly, universityFilter, setUniversityFilter, facultyFilter, setFacultyFilter,
-    activityError, checkinError, setCheckinError, mascotMessage, searchInput, setSearchInput, toast,
+    activityError, checkinError, setCheckinError, mascotMessage, searchInput, setSearchInput, toast, toastMascot,
     mentorMessage, setMentorMessage, mentorTarget, setMentorTarget, checkinOpen, setCheckinOpen, checkinToken,
     setCheckinToken, checkinBusy, busyAction, mobileMenuOpen, setMobileMenuOpen,
     memberSearch, setMemberSearch, memberInterest, setMemberInterest, memberUniversity, setMemberUniversity,

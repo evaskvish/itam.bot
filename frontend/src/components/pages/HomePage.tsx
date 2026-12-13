@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Bookmark, CalendarDays, Check, ChevronRight, Clock3, Compass, Flame, GraduationCap, MapPin, Sparkles, Users } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Bookmark, CalendarDays, Check, ChevronRight, Clock3, Compass, Flame, GraduationCap, MapPin, Search, Sparkles, Users } from 'lucide-react'
 import { russianPlural, nextSession } from '../../utils'
 import { formatDate, shortDate, kindLabels, todayLabel } from '../../ui-formatters'
 import type { Profile, AttendancePassport, Activity, Recommendation } from '../../types'
@@ -16,6 +16,8 @@ export function HomePage({
   reaction,
   heroIndex,
   mascotMessage,
+  searchInput,
+  onSearch,
   onIntent,
   onNavigate,
   onCommunity,
@@ -39,6 +41,8 @@ export function HomePage({
   reaction: 'like' | 'dislike' | null
   heroIndex: number
   mascotMessage: string
+  searchInput: string
+  onSearch: (value: string) => void
 }) {
   const firstName = profile?.first_name && profile.first_name !== 'Участник' ? profile.first_name : 'исследователь'
   const nextActivity = upcoming.find((activity) => planIds.has(activity.id))
@@ -60,6 +64,13 @@ export function HomePage({
           <div className="eyebrow"><span className="eyebrow-dot" /> ТВОЁ IT-СООБЩЕСТВО</div>
           <h1>Привет, {firstName}<span className="wave">✳</span></h1>
           <p className="welcome-subtitle">Что хочется сегодня?</p>
+          <form className="home-catalog-search" onSubmit={(event) => { event.preventDefault(); onNavigate('catalog') }}>
+            <label className="home-search-box">
+              <Search size={17} aria-hidden="true" />
+              <input aria-label="Быстрый поиск активностей" value={searchInput} onChange={(event) => onSearch(event.target.value)} placeholder="Найти событие, клуб или курс" />
+            </label>
+            <button type="submit"><span>Каталог</span><ArrowRight size={16} /></button>
+          </form>
           <div className="intent-switcher" role="group" aria-label="Выбери настроение">
             {moods.map(({ id, label }) => (
               <button key={id} className={intent === id ? 'intent-active' : ''} onClick={() => onIntent(id)}>{label}</button>
@@ -124,7 +135,7 @@ export function HomePage({
           <div className="hero-art-card art-card-one"><span>ITAM / 01</span><Sparkles size={16} /></div>
           <div className="hero-art-card art-card-two"><Flame size={19} /><span>GO!</span></div>
           <div className="hero-art-caption">START<br />SOMETHING<br /><b>NEW.</b></div>
-          <div className="hero-art-star">✳</div>
+          <div className="hero-art-star"><Sparkles size={27} /></div>
         </div>
       </div>
       <div className={`mascot-bubble mascot-${intent}`} role="status"><img src="/mascot.svg" alt="" /><div><p>{mascotMessage || ({

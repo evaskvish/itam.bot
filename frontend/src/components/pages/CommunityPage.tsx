@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Compass, ExternalLink, GraduationCap, Users } from 'lucide-react'
-import { russianPlural } from '../../utils'
+import { mentorRequestLabel, russianPlural } from '../../utils'
 import { formatDate } from '../../ui-formatters'
 import type { Mentor, MentorRequest, Member, ServiceCard } from '../../types'
 import type { DirectoryTab, Page } from '../../app-types'
@@ -117,7 +117,7 @@ export function CommunityPage({
           {requests.length ? requests.map((request) => (
             <article className="plan-row" key={request.id}>
               <div className="plan-row-main"><strong>{request.message}</strong><span>{formatDate(request.created_at)}</span></div>
-              <div className="plan-status"><span className="status-dot" />{request.status === 'submitted' ? 'На рассмотрении' : request.status === 'accepted' ? 'Принят' : request.status === 'rejected' ? 'Отклонён' : 'Отменён'}</div>
+              <div className="plan-status"><span className="status-dot" />{mentorRequestLabel(request.status)}</div>
               {request.status === 'submitted' && <button className="plan-remove" onClick={() => onCancelRequest(request.id)}>Отменить</button>}
             </article>
           )) : <div className="empty-state"><h3>Запросов пока нет</h3><p>Отправленный запрос появится здесь.</p></div>}

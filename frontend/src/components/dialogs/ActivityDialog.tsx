@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { ArrowRight, Bookmark, CalendarDays, Check, CheckCircle2, Clock3, MapPin, Users, X } from 'lucide-react'
-import { nextSession } from '../../utils'
+import { ArrowRight, Bookmark, CalendarDays, Check, CheckCircle2, Clock3, GraduationCap, MapPin, Users, X } from 'lucide-react'
+import { activityAudienceLabel, nextSession } from '../../utils'
 import { formatDate, kindLabels, participationLabels } from '../../ui-formatters'
 import type { Activity } from '../../types'
 
@@ -60,7 +60,7 @@ export function ActivityDialog({
           <span>{kindLabels[activity.kind].toUpperCase()}</span><span className="dialog-art-shape" /><span className="dialog-art-id">ITAM / {String(activity.id).padStart(2, '0')}</span>
         </div>
         <div className="dialog-body">
-          <div className="tag-row"><span className="tag tag-dark">{participationLabels[activity.participation]}</span>{activity.tags.slice(0, 3).map((tag) => <span className="tag" key={tag}>#{tag}</span>)}</div>
+          <div className="tag-row"><span className="tag tag-dark">{participationLabels[activity.participation]}</span><span className="tag tag-audience"><GraduationCap size={13} />{activityAudienceLabel(activity)}</span>{activity.tags.slice(0, 3).map((tag) => <span className="tag" key={tag}>#{tag}</span>)}</div>
           <h2 id="activity-dialog-title">{activity.title}</h2>
           <p className="dialog-intro">{activity.description || activity.summary}</p>
           <div className="dialog-meta-grid">

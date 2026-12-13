@@ -4,6 +4,18 @@
   display: flex;
 }
 
+.activity-audience-tag {
+  display: inline-flex;
+  min-height: 19px;
+  align-items: center;
+  padding: 0 7px;
+  border-radius: 4px;
+  color: #5b5280;
+  background: #f0edfa;
+  font-size: 8px;
+  line-height: 1.25;
+}
+
 .sidebar {
   width: 248px;
   flex: 0 0 248px;
@@ -17,6 +29,14 @@
   top: 0;
   height: 100vh;
   z-index: 20;
+}
+
+.toast-message .toast-mascot {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 50%;
+  background: #c4b2f533;
 }
 
 .brand-lockup {
@@ -414,6 +434,63 @@
   line-height: 1.6;
 }
 
+.home-catalog-search {
+  display: flex;
+  max-width: 520px;
+  gap: 8px;
+  margin: 14px 0 12px;
+}
+
+.home-search-box {
+  display: flex;
+  min-width: 0;
+  height: 42px;
+  flex: 1;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid #e4e6d9;
+  border-radius: 7px;
+  color: #777d68;
+  background: #fffefa;
+}
+
+.home-search-box input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #30322c;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+}
+
+.home-search-box input::placeholder {
+  color: #96988e;
+}
+
+.home-catalog-search > button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 7px;
+  color: #fffefa;
+  background: #292c25;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.home-catalog-search > button:hover {
+  background: #414b31;
+}
+
 .today-date {
   display: grid;
   gap: 4px;
@@ -560,8 +637,8 @@
   width: 177px;
   height: 177px;
   border-radius: 50%;
-  background: #b6dc55;
-  box-shadow: 0 0 0 20px rgba(147, 183, 63, 0.13), 0 0 0 44px rgba(147, 183, 63, 0.1);
+  background: radial-gradient(circle at 34% 28%, #f3ffb8 0, #c8ec67 40%, #9fca3e 100%);
+  box-shadow: inset -14px -16px 24px rgba(93, 123, 32, 0.18), 0 12px 24px rgba(93, 123, 32, 0.2), 0 0 0 20px rgba(147, 183, 63, 0.13), 0 0 0 44px rgba(147, 183, 63, 0.1);
 }
 
 .hero-art-orbit {
@@ -594,7 +671,7 @@
   border-radius: 5px;
   color: #20231f;
   background: #f4ffd8;
-  box-shadow: 0 6px 18px rgba(40, 56, 20, 0.1);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.9), 0 7px 0 rgba(87, 107, 47, 0.14), 0 12px 18px rgba(40, 56, 20, 0.12);
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: 0.7px;
@@ -637,11 +714,18 @@
 }
 
 .hero-art-star {
+  display: grid;
+  width: 45px;
+  height: 45px;
+  place-items: center;
   position: absolute;
   right: 58px;
   bottom: 37px;
-  color: #6a7d34;
-  font-size: 31px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  color: #7356a9;
+  background: radial-gradient(circle at 34% 26%, #fff 0, #e1d3ff 48%, #b6a0e8 100%);
+  box-shadow: inset -4px -5px 8px rgba(89, 61, 143, 0.16), 0 7px 13px rgba(60, 53, 38, 0.2);
 }
 
 .stats-row {
@@ -766,6 +850,14 @@
 
 .section-heading .eyebrow {
   font-size: 8px;
+}
+
+.tag-audience {
+  gap: 4px;
+  color: #514878;
+  background: #f0edfa;
+  font-family: inherit;
+  font-size: 10px;
 }
 
 .section-heading h2 {
@@ -2122,6 +2214,10 @@
   opacity: 1;
 }
 
+.passport-sticker-unlocked .passport-sticker-icon {
+  transform: translateY(-2px);
+}
+
 .service-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2486,14 +2582,18 @@
 }
 
 .xp-decoration {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
   position: absolute;
-  right: 12px;
-  bottom: -28px;
-  color: rgba(145, 174, 85, 0.2);
-  font-family: var(--heading);
-  font-size: 105px;
-  font-weight: 500;
-  line-height: 1;
+  right: 13px;
+  bottom: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  color: #788e3c;
+  background: radial-gradient(circle at 32% 26%, #fffde8 0, #deefb0 48%, #b5ce72 100%);
+  box-shadow: inset -6px -7px 10px rgba(96, 123, 44, 0.16), 0 7px 14px rgba(75, 91, 43, 0.14);
 }
 
 .visit-stamps {
@@ -2509,16 +2609,24 @@
   place-items: center;
   border-radius: 50%;
   color: #67559a;
-  background: #dfd6f7;
+  background: radial-gradient(circle at 32% 25%, #f9f4ff 0, #dfd6f7 62%, #c4b5eb 100%);
+  box-shadow: inset -1px -2px 3px rgba(72, 54, 118, 0.15), 0 2px 4px rgba(72, 54, 118, 0.12);
 }
 
 .plans-decoration {
+  display: grid;
+  width: 57px;
+  height: 57px;
+  place-items: center;
   position: absolute;
-  right: 16px;
-  bottom: 5px;
-  color: rgba(177, 128, 88, 0.25);
-  font-size: 65px;
-  transform: rotate(-18deg);
+  right: 13px;
+  bottom: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  color: #956b4b;
+  background: radial-gradient(circle at 32% 26%, #fff8ee 0, #f1dfca 51%, #dbb994 100%);
+  box-shadow: inset -6px -7px 10px rgba(128, 89, 58, 0.13), 0 7px 14px rgba(95, 69, 45, 0.14);
+  transform: rotate(-8deg);
 }
 
 .passport-note {
@@ -2533,8 +2641,15 @@
 }
 
 .note-star {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 31px;
+  place-items: center;
+  border-radius: 50%;
   color: #94ae49;
-  font-size: 22px;
+  background: radial-gradient(circle at 32% 26%, #fffde9 0, #e0efb9 52%, #bfd881 100%);
+  box-shadow: inset -3px -4px 6px rgba(90, 116, 46, 0.13), 0 4px 8px rgba(78, 96, 46, 0.12);
 }
 
 .passport-note p {
@@ -3275,6 +3390,28 @@
 }
 
 @media (max-width: 600px) {
+  .home-catalog-search {
+    gap: 6px;
+    margin: 12px 0 10px;
+  }
+
+  .home-search-box {
+    height: 40px;
+    gap: 6px;
+    padding: 0 9px;
+  }
+
+  .home-search-box input {
+    font-size: 11px;
+  }
+
+  .home-catalog-search > button {
+    min-height: 40px;
+    gap: 5px;
+    padding: 0 10px;
+    font-size: 10px;
+  }
+
   .topbar {
     padding: 0 14px;
   }
@@ -4171,7 +4308,22 @@
 }
 
 .passport-sticker span {
-  font-size: 23px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #e5e3dc;
+  border-radius: 50%;
+  color: #92948a;
+  background: radial-gradient(circle at 32% 26%, #fff 0, #eeede8 55%, #deddd5 100%);
+  box-shadow: inset -3px -4px 6px rgba(75, 76, 67, 0.1), 0 4px 7px rgba(55, 55, 48, 0.1);
+}
+
+.passport-sticker .passport-sticker-icon {
+  border-color: #e4d8b7;
+  color: #a17b36;
+  background: radial-gradient(circle at 32% 24%, #fffce9 0, #f6e8ac 46%, #ddc46e 100%);
+  box-shadow: inset -4px -5px 7px rgba(129, 94, 29, 0.16), 0 5px 8px rgba(93, 70, 30, 0.15);
 }
 
 .passport-sticker strong {

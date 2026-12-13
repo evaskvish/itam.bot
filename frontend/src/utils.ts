@@ -1,4 +1,4 @@
-import type { Activity, ActivitySession } from './types'
+import type { Activity, ActivitySession, MentorRequest } from './types'
 
 export function nextSession(
   activity: Pick<Activity, 'sessions'>,
@@ -28,4 +28,19 @@ export function registrationLabel(status?: string | null) {
   if (status === 'rejected') return 'Заявка отклонена'
   if (status === 'cancelled') return 'Запись отменена'
   return ''
+}
+
+export function activityAudienceLabel(activity: Pick<Activity, 'faculty' | 'university'>) {
+  if (!activity.faculty && !activity.university) return 'Открыто для всех'
+  return `Только ${[activity.faculty, activity.university].filter(Boolean).join(' · ')}`
+}
+
+export function mentorRequestLabel(status: MentorRequest['status']) {
+  const labels: Record<MentorRequest['status'], string> = {
+    submitted: 'На рассмотрении',
+    accepted: 'Принят',
+    rejected: 'Отклонён',
+    cancelled: 'Отменён',
+  }
+  return labels[status]
 }

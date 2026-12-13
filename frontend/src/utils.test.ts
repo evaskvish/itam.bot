@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ActivitySession } from './types'
-import { nextSession, registrationLabel, russianPlural } from './utils'
+import { activityAudienceLabel, mentorRequestLabel, nextSession, registrationLabel, russianPlural } from './utils'
 
 function session(id: number, startsAt: string, endsAt: string): ActivitySession {
   return {
@@ -52,5 +52,19 @@ describe('Russian labels', () => {
   it('shows rejected and cancelled registration states explicitly', () => {
     expect(registrationLabel('rejected')).toBe('Заявка отклонена')
     expect(registrationLabel('cancelled')).toBe('Запись отменена')
+  })
+
+  it('describes unrestricted and institution-limited activity access', () => {
+    expect(activityAudienceLabel({ faculty: null, university: null })).toBe('Открыто для всех')
+    expect(activityAudienceLabel({ faculty: 'ИКН', university: 'НИТУ МИСИС' })).toBe('Только ИКН · НИТУ МИСИС')
+  })
+
+  it.each([
+    ['submitted', 'На рассмотрении'],
+    ['accepted', 'Принят'],
+    ['rejected', 'Отклонён'],
+    ['cancelled', 'Отменён'],
+  ] as const)('translates mentor request status %s', (status, expected) => {
+    expect(mentorRequestLabel(status)).toBe(expected)
   })
 })

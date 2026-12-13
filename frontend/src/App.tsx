@@ -8,7 +8,7 @@ import './Aurora.css'
 
 const navigation: { id: Page; label: string; icon: typeof Home }[] = [
   { id: 'home', label: 'Главная', icon: Home },
-  { id: 'catalog', label: 'Активности', icon: Compass },
+  { id: 'catalog', label: 'Каталог', icon: Compass },
   { id: 'plans', label: 'Мои планы', icon: CalendarDays },
   { id: 'profile', label: 'Профиль', icon: GraduationCap },
 ]
@@ -19,7 +19,7 @@ function App() {
     page, setPage, intent, plans, services, mentors, profile, passport, recommendation, previewRegistrations,
     directoryTab, setDirectoryTab, kindFilter, setKindFilter, participationFilter, setParticipationFilter,
     plannedOnly, setPlannedOnly, universityFilter, setUniversityFilter, facultyFilter, setFacultyFilter,
-    activityError, checkinError, setCheckinError, mascotMessage, searchInput, setSearchInput, toast,
+    activityError, checkinError, setCheckinError, mascotMessage, searchInput, setSearchInput, toast, toastMascot,
     mentorMessage, setMentorMessage, mentorTarget, setMentorTarget, checkinOpen, setCheckinOpen,
     checkinToken, setCheckinToken, checkinBusy, busyAction, mobileMenuOpen, setMobileMenuOpen,
     memberSearch, setMemberSearch, memberInterest, setMemberInterest, memberUniversity, setMemberUniversity,
@@ -159,6 +159,8 @@ function App() {
               reaction={recommendationReaction}
               heroIndex={heroIndex}
               mascotMessage={mascotMessage}
+              searchInput={searchInput}
+              onSearch={setSearchInput}
             />
           )}
           {page === 'catalog' && (
@@ -235,6 +237,7 @@ function App() {
               editing={profileEdit}
               onEdit={() => setProfileEdit((value) => !value)}
               registrations={registrations}
+              activities={allActivities}
               schedule={schedule}
               attendance={attendance}
               mentorRequests={mentorRequests}
@@ -340,7 +343,7 @@ function App() {
         />
       )}
 
-      {toast && <div className="toast-message" role="status"><CheckCircle2 size={17} />{toast}</div>}
+      {toast && <div className="toast-message" role="status">{toastMascot && <img className="toast-mascot" src="/mascot.svg" alt="" />}<CheckCircle2 size={17} />{toast}</div>}
     </div>
   )
 }
