@@ -1,0 +1,6 @@
+export { HomePage } from './HomePage'
+export { CatalogPage } from './CatalogPage'
+export { PlansPage } from './PlansPage'
+export { CommunityPage } from './CommunityPage'
+export { ProfilePage } from './ProfilePage'
+export { OrganizerPage } from './OrganizerPage'

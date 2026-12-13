@@ -54,6 +54,7 @@ export interface PlanItem {
 
 export interface Profile {
   id: number
+  photo_url: string | null
   first_name: string
   university: string
   faculty: string
@@ -68,6 +69,7 @@ export interface Profile {
 
 export interface Member {
   id: number
+  photo_url: string | null
   first_name: string
   university: string
   faculty: string
@@ -121,4 +123,39 @@ export interface ActivityFilters {
   planned_only?: boolean
   limit?: number
   sort?: 'upcoming' | 'newest'
+}
+
+export interface Registration {
+  id: number
+  user_id: number
+  activity_id: number
+  status: string
+  created_at: string
+  answers: Record<string, string>
+}
+
+export interface MentorRequest {
+  id: number
+  mentor_id: number | null
+  message: string
+  status: 'submitted' | 'accepted' | 'rejected' | 'cancelled'
+  created_at: string
+  user_id?: number
+}
+
+export interface ScheduleItem {
+  activity: Activity
+  planned: boolean
+  registration_status: string | null
+  session_id: number
+  starts_at: string
+  ends_at: string
+}
+
+export interface Attendance {
+  id: number
+  user_id: number
+  session_id: number
+  created_at: string
+  xp_awarded: number
 }

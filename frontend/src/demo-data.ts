@@ -34,6 +34,7 @@ function activity(
   location: string,
   spots: number | null,
 ): Activity {
+  const faculties = ['ИКН', 'ИКН', 'ИИТ', 'Цифровые кафедры', 'ИИТ', 'ИКН', 'ИКН']
   return {
     id,
     title,
@@ -46,8 +47,8 @@ function activity(
     cover_url: null,
     location,
     online: location === 'Онлайн',
-    university: null,
-    faculty: null,
+    university: 'НИТУ МИСИС',
+    faculty: faculties[(id - 1) % faculties.length],
     created_at: new Date().toISOString(),
     tags,
     sessions: [session(id, days, hour)],
@@ -84,7 +85,7 @@ export const demoMentors: Mentor[] = [
 ]
 
 export const demoMembers: Member[] = [
-  { id: 1, first_name: 'Аня', university: 'НИТУ МИСИС', faculty: 'ИКН', bio: 'Ищу команду на Вайбатон в Хакатон-клубе. Интересуюсь frontend и продуктом.' },
-  { id: 2, first_name: 'Марк', university: 'НИТУ МИСИС', faculty: 'ИКН', bio: 'Участвую в ACM и AI Knowledge Club, пишу на Python и люблю делиться опытом.' },
-  { id: 3, first_name: 'Даша', university: 'НИТУ МИСИС', faculty: 'Цифровые кафедры', bio: 'Занимаюсь в Дизайн-клубе ITAM, ищу единомышленников для пет-проектов.' },
+  { id: 1, photo_url: null, first_name: 'Аня', university: 'НИТУ МИСИС', faculty: 'ИКН', bio: 'Ищу команду на Вайбатон в Хакатон-клубе. Интересуюсь frontend и продуктом.' },
+  { id: 2, photo_url: null, first_name: 'Марк', university: 'НИТУ МИСИС', faculty: 'ИКН', bio: 'Участвую в ACM и AI Knowledge Club, пишу на Python и люблю делиться опытом.' },
+  { id: 3, photo_url: null, first_name: 'Даша', university: 'НИТУ МИСИС', faculty: 'Цифровые кафедры', bio: 'Занимаюсь в Дизайн-клубе ITAM, ищу единомышленников для пет-проектов.' },
 ]

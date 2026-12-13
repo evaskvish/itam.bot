@@ -1,6 +1,6 @@
 /* Визуальная система Aurora из презентации «ITAM.BOT Дизайн Космос». */
 :root {
-  color-scheme: dark;
+  color-scheme: var(--aurora-color-scheme, dark);
   --aurora-bg: #0f1120;
   --aurora-surface: #202037;
   --aurora-surface-raised: #26263f;
@@ -9,6 +9,7 @@
   --aurora-muted: #a7a5bc;
   --aurora-lavender: #c4b2f5;
   --aurora-blue: #7794c7;
+  --aurora-button-text: #211b36;
   --aurora-gradient: linear-gradient(118deg, #503784 0%, #342c60 52%, #243354 100%);
 }
 

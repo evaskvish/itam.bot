@@ -17,10 +17,44 @@ By default, Vite proxies `/api/v1` to `http://localhost:8001`. Set
 `VITE_API_BASE_URL` to the deployed API base ending in `/api/v1` when building
 against a remote backend. See `.env.example`.
 
-Outside Telegram, the app opens in a clearly labelled preview with synthetic data.
-Those changes are in-memory only. Inside the Telegram Mini App, the frontend sends
-the original `Telegram.WebApp.initData` to `POST /api/v1/auth/telegram` and keeps the
-returned bearer token in memory only. It never authenticates from `initDataUnsafe`.
+Outside Telegram, the app opens in a clearly labelled preview. Preview actions are
+in-memory only. Inside Telegram, the frontend sends the original
+`Telegram.WebApp.initData` to `POST /api/v1/auth/telegram` and keeps the bearer token
+in memory only. It never authenticates from `initDataUnsafe`.
+
+## Frontend structure
+
+- **Product idea:** help MISIS/ITAM participants discover activities, meet people,
+  plan participation, and record attendance. XP represents attendance only; it is
+  not a skill assessment, academic credit, or proof of competency.
+- `src/App.tsx` composes the app shell and navigation; `src/hooks/useAppController.ts`
+  owns session state, data loading, and user/API actions.
+- `src/components/pages/` contains the home, catalog, plans, community, profile, and
+  organizer screens; `src/components/dialogs/` contains activity, member, and
+  check-in dialogs. The page and dialog barrels are the single import points used
+  by the app shell.
+- `src/app-types.ts` defines shared UI state types, while `src/ui-formatters.ts`
+  contains display formatting and labels used across screens.
+- `src/api.ts` is the typed HTTP client; list requests follow backend `total`/`limit`
+  pagination rather than stopping at the first page.
+- `src/types.ts` contains the API-facing entity types; `src/utils.ts` holds shared
+  date, status, and Russian pluralization helpers.
+- `src/demo-data.ts` supplies preview data. Demo member profiles intentionally omit
+  private Telegram identifiers and use `photo_url: null`.
+- `src/main.tsx` mounts the app under an error boundary. Telegram integration types
+  live in `src/telegram.d.ts`.
+
+The UI covers activity discovery and registration, profile editing, member search,
+schedule/attendance/registration history, recommendation reactions, mentor requests,
+and organizer actions. Organizer access is always checked by protected backend
+endpoints; hiding the organizer page is not treated as an authorization control.
+
+The frontend follows the backend contract: Telegram sign-in via `POST /auth/telegram`;
+activity discovery via `GET /activities` and `GET /recommendations`; participant
+changes via `/me`, `/me/plans`, `/me/schedule`, `/me/registrations`, and
+`/me/attendance`; organizer mutations via the protected activity, registration,
+mentor-request, and check-in-token routes. The API client sends the backend's
+pagination parameters and does not store bearer tokens in browser storage.
 
 ## Telegram setup
 
@@ -32,10 +66,13 @@ For a separate deployment, serve the frontend and backend over HTTPS, set
 `ITAM_BOT_TOKEN` on the backend, configure the exact frontend origin in
 `ITAM_CORS_ORIGINS`, and point the bot's Mini App URL in BotFather at the frontend.
 Never put the bot token in this folder, a Vite variable, or client-side code.
+No public demo URL or test-bot credentials are committed here. A deployment owner
+must provision the bot and HTTPS hosting before adding those links to documentation.
 
 ## Commands
 
 - `npm run dev` — local Vite server.
 - `npm run build` — TypeScript project check and production build.
 - `npm run lint` — Oxlint.
+- `npm test` — focused Vitest unit tests.
 - `npm run preview` — serve the production build locally.
