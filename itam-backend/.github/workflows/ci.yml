@@ -1,0 +1,47 @@
+name: Backend checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: itam
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: itam_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U itam -d itam_test"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      ITAM_ENVIRONMENT: test
+      ITAM_DATABASE_URL: postgresql+psycopg://itam:ci-only-password@localhost:5432/itam_test
+      ITAM_BOT_TOKEN: ci-test-token-not-real
+      ITAM_ADMIN_TELEGRAM_IDS: '[900001]'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+      - run: pip install -r requirements-dev.lock
+      - run: pip install --no-deps .
+      - run: ruff check .
+      - run: mypy itam migrations
+      - run: alembic upgrade head
+      - run: alembic check
+      - run: python -m pytest -q
+      - run: pip-audit -r requirements.lock --no-deps --disable-pip --progress-spinner off
+      - name: Migration rollback roundtrip
+        run: |
+          alembic downgrade base
+          alembic upgrade head
+          alembic check
+      - name: Build container
+        run: docker build --target runtime -t itam-backend:ci .
+      - name: Compose integration and network smoke
+        run: scripts/check-compose.sh
+      - name: Container logs on failure
+        if: failure()
+        run: docker compose -p itam-container-tests -f compose.test.yaml logs --tail=80

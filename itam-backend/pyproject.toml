@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "itam-backend"
+version = "0.1.0"
+description = "ITAM.BOT Telegram Mini App backend"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.121,<1", "uvicorn>=0.35,<1", "sqlalchemy>=2.0,<2.1",
+  "psycopg[binary]>=3.2,<4", "alembic>=1.16,<2", "pydantic-settings>=2.10,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.4,<10", "httpx>=0.28,<1", "ruff>=0.12", "mypy>=1.17", "pip-audit>=2.9"]
+
+[tool.setuptools.packages.find]
+include = ["itam*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008", "E501"]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+warn_unused_ignores = true
+ignore_missing_imports = true

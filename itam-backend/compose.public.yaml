@@ -1,0 +1,121 @@
+# Standalone public stack: do NOT merge with compose.yaml.
+x-backend: &backend
+  image: ${ITAM_IMAGE:-itam-backend-public:local}
+  build:
+    context: .
+    target: runtime
+  env_file: ${ITAM_ENV_FILE:-.env.public}
+  environment:
+    ITAM_ENVIRONMENT: ${ITAM_ENVIRONMENT:?Set ITAM_ENVIRONMENT=demo or production}
+    ITAM_DATABASE_URL: postgresql+psycopg://itam:${ITAM_DB_PASSWORD:?Set a URL-safe DB password}@db:5432/itam
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  read_only: true
+  tmpfs: ["/tmp:size=32m,mode=1777"]
+  init: true
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: '3'
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: itam
+      POSTGRES_PASSWORD: ${ITAM_DB_PASSWORD:?Set a URL-safe DB password}
+      POSTGRES_DB: itam
+    volumes:
+      - postgres_public_data:/var/lib/postgresql/data
+    networks:
+      private:
+        ipv4_address: 172.30.80.4
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U itam -d itam]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+
+  migrate:
+    <<: *backend
+    restart: 'no'
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [private]
+    command: [alembic, upgrade, head]
+
+  api:
+    <<: *backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      private:
+        ipv4_address: 172.30.80.3
+    # Only Caddy's fixed source address can supply proxy client identity.
+    command:
+      - uvicorn
+      - itam.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - '8000'
+      - --no-access-log
+      - --proxy-headers
+      - --forwarded-allow-ips
+      - 172.30.80.2
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      ITAM_PUBLIC_HOST: ${ITAM_PUBLIC_HOST:?Set the real public DNS hostname}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_public_data:/data
+      - caddy_public_config:/config
+    networks:
+      private:
+        ipv4_address: 172.30.80.2
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1:8081/healthz]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+networks:
+  private:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.80.0/28
+
+volumes:
+  postgres_public_data:
+  caddy_public_data:
+  caddy_public_config:

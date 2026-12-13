@@ -1,0 +1,11 @@
+# Источники и инструменты
+- Запрос владельца: «ITAM.BOT — MASTER DEVELOPMENT PROMPT», вложенный текст; определяет Backend-only, P0, безопасность и полный backlog.
+- TZ_ITAM_BOT.pdf, предоставлен владельцем: продуктовая спецификация от8 декабря2026,1 страница с разделами1–7. Текст извлечён pypdf. Оригинальные слайды/аудио и исходный ITAM.BOT не предоставлены. Противоречия и допущения — PROJECT_CONTEXT.md.
+- [Telegram Mini Apps: validation](https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app): HMAC и auth_date. Сверено через Exa с официальным Telegram; сторонняя Telegram Mini Apps docs использовалась только как вторичная ссылка поиска.
+- [SQLAlchemy2 ORM queries](https://docs.sqlalchemy.org/en/20/orm/queryguide/select.html): ORM2/select, текущая установленная ветка2.0.59.
+- [FastAPI dependencies with yield](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/): транзакционная dependency scope=function до отправки ответа.
+
+## Фактически использованные возможности
+Локальные shell/Python/pip/Git-инвентаризация, Exa поиск, чтение официальных docs, GitHub read-only поиск репозитория ITAM (не найден в первом ответе подключённой установки), три специализированных агента с разделёнными файлами, независимое ревью. Skills: prompt-master (по AGENTS — компактные внутренние инструкции), API design principles, architecture patterns, PDF, token-optimizer Codex workflow (read-only report), STRIDE analysis. Большой навык security-hardening изучен как вариант, не применён: он организует отдельный процесс hardening с новыми approval checkpoints, здесь используются целевые тесты/ревью в уже разрешённой разработке.
+
+Token-optimizer установлен, read-only report фактически запущен; глобальные settings/skills/MCP не изменялись. Часть его Claude hooks/delta substitution не работает в Codex — не имитировалась. Работа велась адресными чтениями/ограниченными выводами. Context7 не обнаружен, заменён официальной документацией. Prompt Perfect доступен, но дополнительный внешний обмен инструкциями не нужен для коротких контрактов агентов. Docker CLI обнаружен, daemon отсутствует — Compose/образ подготовлены, локальная сборка контейнера не проверена. Реальные PostgreSQL-проверки выполнены через отдельный кластер PostgreSQL17, установленный Homebrew. Платные API и production ITAM не подключались.

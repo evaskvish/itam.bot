@@ -1,0 +1,52 @@
+# Isolated test data only. No real bot token, credentials, or public network listener.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: itam
+      POSTGRES_PASSWORD: container-test-password
+      POSTGRES_DB: itam_test
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U itam -d itam_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  migrate:
+    image: itam-backend:${ITAM_IMAGE_TAG:-local}
+    build:
+      context: .
+      target: runtime
+    environment: &test_environment
+      ITAM_ENVIRONMENT: test
+      ITAM_DATABASE_URL: postgresql+psycopg://itam:container-test-password@db:5432/itam_test
+      ITAM_BOT_TOKEN: container-local-test-token-not-real
+      ITAM_ADMIN_TELEGRAM_IDS: '[900001]'
+      ITAM_CORS_ORIGINS: '["http://localhost:5173"]'
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["alembic", "upgrade", "head"]
+  api:
+    image: itam-backend:${ITAM_IMAGE_TAG:-local}
+    environment: *test_environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${ITAM_TEST_HTTP_PORT:-58001}:8000"
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+  tests:
+    image: itam-backend-tests:${ITAM_IMAGE_TAG:-local}
+    build:
+      context: .
+      target: test
+    environment: *test_environment
+    depends_on:
+      api:
+        condition: service_healthy
+    tmpfs: [/tmp]

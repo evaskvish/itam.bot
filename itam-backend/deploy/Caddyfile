@@ -1,0 +1,33 @@
+{
+	admin off
+	# Access logging is not enabled. Discard runtime logs too: upstream errors can
+	# otherwise include request URIs and their query strings. See PUBLIC_DEMO.md.
+	log {
+		output discard
+	}
+}
+
+{$ITAM_PUBLIC_HOST} {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+	reverse_proxy api:8000 {
+		# Caddy is the Internet boundary; no CDN/trusted_proxies configuration.
+		header_up X-Forwarded-For {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-Host {host}
+		header_up -Forwarded
+		header_up -X-Real-IP
+		health_uri /ready
+		health_interval 10s
+		health_timeout 3s
+	}
+}
+
+# Container-local liveness, never published on the host.
+http://:8081 {
+	respond /healthz "ok" 200
+	respond 404
+}
