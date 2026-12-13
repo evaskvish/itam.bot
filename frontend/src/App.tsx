@@ -63,6 +63,7 @@ import type {
   ServiceCard,
 } from './types'
 import './App.css'
+import './Aurora.css'
 
 type Page = 'home' | 'catalog' | 'plans' | 'services' | 'profile'
 type Connection = 'loading' | 'telegram' | 'preview' | 'error'
@@ -508,7 +509,7 @@ function App() {
   const currentPageLabel = navigation.find((item) => item.id === page)?.label ?? 'Сообщество'
 
   return (
-    <div className="app-shell theme-pulse">
+    <div className="app-shell theme-aurora">
       <aside className={`sidebar ${mobileMenuOpen ? 'sidebar-open' : ''}`}>
         <div className="brand-lockup">
           <div className="brand-mark">i.</div>

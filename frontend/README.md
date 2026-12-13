@@ -1,9 +1,9 @@
 # ITAM.BOT frontend
 
 React + TypeScript + Vite frontend for the Telegram Mini App. The screens follow the
-recommended **Pulse** direction from `ITAM_BOT_Дизайн_для_команды.pptx`: dark base,
-lavender and warm accents, intent-based recommendations, event-first cards, plans,
-community and participation passport.
+recommended **Aurora** direction from `ITAM_BOT_Дизайн_Космос.pptx`: deep blue
+surfaces, a lavender-to-blue gradient feature card, intent-based recommendations,
+compact activity lists, plans, community and participation passport.
 
 ## Local development
 

@@ -1,25 +1,25 @@
-/* Базовая типографика, палитра и reset интерфейса. */
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-
+/* Общая типографика, базовые цвета и reset интерфейса. */
 :root {
-  font-family: 'DM Sans', 'Segoe UI', sans-serif;
-  color: #20231f;
-  background: #f5f4ef;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  font-family: var(--font-sans);
+  color: #f4f2fb;
+  background: #0f1120;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   font-weight: 400;
-  --ink: #20231f;
-  --muted: #85877f;
-  --paper: #f5f4ef;
-  --panel: #fffefa;
-  --line: #e8e7df;
-  --lime: #d7ff70;
-  --purple: #c8b7ff;
-  --mono: 'DM Mono', 'Courier New', monospace;
-  --heading: 'Manrope', 'DM Sans', sans-serif;
+  color-scheme: dark;
+  --ink: #f4f2fb;
+  --muted: #a7a5bc;
+  --paper: #0f1120;
+  --panel: #202037;
+  --line: #34344c;
+  --lime: #c4b2f5;
+  --purple: #c4b2f5;
+  --mono: var(--font-sans);
+  --heading: var(--font-sans);
 }
 
 * {
@@ -27,13 +27,13 @@
 }
 
 html {
-  min-width: 320px;
+  min-width: 0;
   min-height: 100%;
   background: var(--paper);
 }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   min-height: 100vh;
   margin: 0;
 }
@@ -43,7 +43,7 @@ button,
 input,
 textarea,
 select {
-  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  font-family: var(--font-sans);
 }
 
 button,
@@ -62,7 +62,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid #6f59c9;
+  outline: 2px solid #c4b2f5;
   outline-offset: 3px;
 }
 
@@ -73,7 +73,7 @@ button:disabled {
 
 ::selection {
   color: var(--ink);
-  background: #d7ff70;
+  background: #c4b2f5;
 }
 
 #root {
