@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400" fill="none">
+  <rect width="360" height="400" rx="20" fill="#0F1120"/>
+  <circle cx="180" cy="185" r="126" fill="#C4B2F5" opacity="0.10"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="180" cy="356" rx="58" ry="9" fill="#080912" opacity="0.75"/>
+
+  <!-- Perky tail with "С" crescent -->
+  <path d="M214 274 C258 268 282 232 270 198 C264 182 248 180 244 192" stroke="#7A81B9" stroke-width="14" stroke-linecap="round"/>
+  <path d="M242 176 A10 10 0 1 0 254 190 A7.8 7.8 0 1 1 242 176 Z" fill="#FBBF24"/>
+
+  <!-- Dark indigo cat legs with white paws -->
+  <path d="M150 286 L146 344 C146 352 172 352 174 344 L174 286 Z" fill="#2E2E52"/>
+  <path d="M186 286 L186 344 C188 352 214 352 214 344 L210 286 Z" fill="#2E2E52"/>
+  <ellipse cx="160" cy="348" rx="15" ry="8" fill="#F7F4FF"/>
+  <ellipse cx="200" cy="348" rx="15" ry="8" fill="#F7F4FF"/>
+
+  <!-- Dynamic arms (shrugging / playful "хз" or welcoming pose) -->
+  <path d="M138 210 C112 206 100 192 104 176" stroke="#2E2E52" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="104" cy="176" r="10" fill="#F7F4FF"/>
+  <path d="M222 210 C248 206 260 192 256 176" stroke="#2E2E52" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="256" cy="176" r="10" fill="#F7F4FF"/>
+
+  <!-- Dark indigo robot-cat torso -->
+  <path d="M140 198 C134 226 130 278 144 294 C156 306 204 306 216 294 C230 278 226 226 220 198 C206 186 154 186 140 198 Z" fill="#2E2E52"/>
+  <!-- White belly patch + "И" emblem -->
+  <ellipse cx="180" cy="248" rx="30" ry="34" fill="#F7F4FF"/>
+  <path d="M172 240 V256 L188 240 V256" stroke="#1B192E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lavender collar -->
+  <path d="M144 196 C160 208 200 208 216 196 C204 186 156 186 144 196 Z" fill="#C4B2F5"/>
+
+  <!-- Dark Indigo Cat Head with M-ears & white muzzle/visor -->
+  <path d="M180 86
+           C166 70 144 52 134 54
+           C124 68 122 92 124 110
+           C112 126 110 156 126 176
+           C140 194 162 200 180 200
+           C198 200 220 194 234 176
+           C250 156 248 126 236 110
+           C238 92 236 68 226 54
+           C216 52 194 70 180 86 Z" fill="#2E2E52"/>
+  <!-- White ear tips -->
+  <path d="M134 54 C128 64 126 76 126 86 L152 72 Z" fill="#F7F4FF"/>
+  <path d="M226 54 C232 64 234 76 234 86 L208 72 Z" fill="#F7F4FF"/>
+
+  <!-- Glowing visor screen -->
+  <path d="M132 128 C132 106 228 106 228 128 C230 162 212 182 180 182 C148 182 130 162 132 128 Z" fill="#0F1120"/>
+
+  <!-- Chaotic meme >:3 gold eyes -->
+  <path d="M145 130 L166 138" stroke="#C4B2F5" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M215 130 L194 138" stroke="#C4B2F5" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="157" cy="148" r="8" fill="#FBBF24"/>
+  <circle cx="203" cy="148" r="8" fill="#FBBF24"/>
+  <path d="M170 163 Q175 169 180 163 Q185 169 190 163" stroke="#F7F4FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

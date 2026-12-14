@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400" fill="none">
+  <rect width="360" height="400" rx="20" fill="#0F1120"/>
+  <circle cx="180" cy="175" r="124" fill="#C4B2F5" opacity="0.08"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="180" cy="364" rx="54" ry="8" fill="#080912" opacity="0.7"/>
+
+  <!-- Back long hair below shoulders -->
+  <path d="M126 100 C112 130 112 174 126 198 L234 198 C248 174 248 130 234 100 Z" fill="#C4B2F5"/>
+
+  <!-- Smooth pants -->
+  <path d="M150 258 L146 346 C146 350 170 350 174 346 L178 290 L182 290 L186 346 C190 350 214 350 214 346 L210 258 Z" fill="#15182B"/>
+  <!-- White sneakers with gold sole -->
+  <path d="M142 346 C142 338 174 338 174 346 L174 354 C174 358 142 358 142 354 Z" fill="#F2F5FF"/>
+  <rect x="142" y="352" width="32" height="5" rx="2.5" fill="#FBBF24"/>
+  <path d="M186 346 C186 338 218 338 218 346 L218 354 C218 358 186 358 186 354 Z" fill="#F2F5FF"/>
+  <rect x="186" y="352" width="32" height="5" rx="2.5" fill="#FBBF24"/>
+
+  <!-- Light lavender-white hoodie -->
+  <path d="M136 160 C150 150 210 150 224 160 L232 256 C232 264 214 268 180 268 C146 268 128 264 128 256 Z" fill="#E8E6F3"/>
+  <path d="M136 162 C116 176 112 208 126 226 C134 234 146 232 152 226" fill="#DDD9EE"/>
+  <path d="M224 162 C244 176 248 208 234 226 C226 234 214 232 208 226" fill="#DDD9EE"/>
+  <rect x="152" y="218" width="56" height="32" rx="11" fill="#C4B2F5" opacity="0.45"/>
+  <path d="M146 152 C158 166 202 166 214 152 C202 144 158 144 146 152 Z" fill="#C4B2F5"/>
+
+  <!-- Minimalist "И" emblem -->
+  <path d="M172 184 V200 L188 184 V200" stroke="#7A81B9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Neck -->
+  <rect x="171" y="138" width="18" height="16" rx="7" fill="#F2CFC0"/>
+
+  <!-- Face -->
+  <path d="M144 92 C144 68 216 68 216 92 C216 124 202 142 180 142 C158 142 144 124 144 92 Z" fill="#FCE7DC"/>
+
+  <!-- Calm half-lidded minimalist eyes with graceful lash line (no pupils/anime glare) -->
+  <path d="M156 109 Q163 105 170 109" stroke="#1B192E" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M156 109 L153 106" stroke="#1B192E" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="163" cy="112" r="2.2" fill="#FBBF24"/>
+
+  <path d="M190 109 Q197 105 204 109" stroke="#1B192E" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M204 109 L207 106" stroke="#1B192E" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="197" cy="112" r="2.2" fill="#FBBF24"/>
+
+  <!-- Soft gentle smile -->
+  <path d="M174 124 Q180 129 186 124" stroke="#1B192E" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Clean M-shaped hair with parted framing strands -->
+  <path d="M180 56
+           L148 34
+           C132 50 124 80 124 114
+           C124 146 130 174 140 190
+           C143 166 144 138 146 108
+           Q162 84 180 96
+           Q198 84 214 108
+           C216 138 217 166 220 190
+           C230 174 236 146 236 114
+           C236 80 228 50 212 34
+           Z" fill="#F2F5FF"/>
+
+  <!-- Gold "С" crescent moon -->
+  <path d="M212 56 A8.5 8.5 0 1 0 221 68 A6.5 6.5 0 1 1 212 56 Z" fill="#FBBF24"/>
+</svg>

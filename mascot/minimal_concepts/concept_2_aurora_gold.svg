@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400" fill="none">
+  <rect width="360" height="400" rx="20" fill="#0F1120"/>
+  <circle cx="180" cy="180" r="120" fill="#C4B2F5" opacity="0.08"/>
+
+  <!-- Shadow -->
+  <ellipse cx="180" cy="358" rx="56" ry="8" fill="#080912" opacity="0.7"/>
+
+  <!-- Smooth dark pants -->
+  <path d="M150 256 L146 342 C146 346 170 346 174 342 L178 288 L182 288 L186 342 C190 346 214 346 214 342 L210 256 Z" fill="#181B33"/>
+  <!-- White sneakers with gold sole -->
+  <path d="M142 342 C142 335 174 335 174 342 L174 351 C174 355 142 355 142 351 Z" fill="#F2F5FF"/>
+  <rect x="142" y="349" width="32" height="5" rx="2.5" fill="#FBBF24"/>
+  <path d="M186 342 C186 335 218 335 218 342 L218 351 C218 355 186 355 186 351 Z" fill="#F2F5FF"/>
+  <rect x="186" y="349" width="32" height="5" rx="2.5" fill="#FBBF24"/>
+
+  <!-- Light lavender-white hoodie (clean geometric capsule, hands in pocket) -->
+  <path d="M134 158 C148 150 212 150 226 158 L236 254 C236 262 216 266 180 266 C144 266 124 262 124 254 Z" fill="#E8E6F3"/>
+  <!-- Sloped sleeves tucked to front -->
+  <path d="M134 160 C110 176 106 210 124 226 C134 234 148 232 154 226" fill="#DDD9EE"/>
+  <path d="M226 160 C250 176 254 210 236 226 C226 234 212 232 206 226" fill="#DDD9EE"/>
+  <!-- Kangaroo pocket -->
+  <rect x="150" y="216" width="60" height="34" rx="12" fill="#C4B2F5" opacity="0.45"/>
+  <!-- Hood collar -->
+  <path d="M144 152 C158 168 202 168 216 152 C202 144 158 144 144 152 Z" fill="#C4B2F5"/>
+
+  <!-- Minimalist "И" emblem -->
+  <path d="M172 182 V198 L188 182 V198" stroke="#7A81B9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Clean geometric M-silhouette hair (no spiky anime locks) -->
+  <path d="M180 60
+           L144 36
+           C128 52 122 86 126 122
+           C130 138 148 148 180 148
+           C212 148 230 138 234 122
+           C238 86 232 52 216 36
+           Z" fill="#F2F5FF"/>
+
+  <!-- Warm minimal face oval -->
+  <path d="M142 88 C142 68 218 68 218 88 C218 122 204 140 180 140 C156 140 142 122 142 88 Z" fill="#FCE7DC"/>
+  <!-- Simple geometric bangs (just 2 clean curves, not spiky) -->
+  <path d="M142 88 Q162 72 180 86 Q198 72 218 88 C214 68 146 68 142 88 Z" fill="#F2F5FF"/>
+
+  <!-- Minimalist eyes (clean arcs/dots) & tiny ":3" smile -->
+  <circle cx="163" cy="108" r="5" fill="#1B192E"/>
+  <circle cx="197" cy="108" r="5" fill="#1B192E"/>
+  <path d="M174 121 Q177 125 180 121 Q183 125 186 121" stroke="#1B192E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Gold "С" crescent moon accent -->
+  <path d="M214 54 A9 9 0 1 0 223 67 A7 7 0 1 1 214 54 Z" fill="#FBBF24"/>
+</svg>

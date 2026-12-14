@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400" fill="none">
+  <rect width="360" height="400" rx="20" fill="#0F1120"/>
+  <circle cx="180" cy="185" r="126" fill="#C4B2F5" opacity="0.09"/>
+
+  <!-- Floating shadow -->
+  <ellipse cx="180" cy="340" rx="50" ry="8" fill="#080912" opacity="0.65"/>
+
+  <!-- Back orbital ring (Saturn nod to UI 3D icons) -->
+  <path d="M76 218 C70 192 114 166 180 158 C246 150 290 162 284 188" stroke="#7A81B9" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- M-shaped satellite solar-ear fins -->
+  <path d="M180 112 L134 70 C118 82 112 104 120 128 L240 128 C248 104 242 82 226 70 Z" fill="#C4B2F5"/>
+  <!-- Solar panel lines -->
+  <path d="M138 86 L152 106 M222 86 L208 106" stroke="#2E2E52" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Main spherical satellite body -->
+  <circle cx="180" cy="196" r="82" fill="#F2F5FF"/>
+  <!-- Lower shaded hemisphere -->
+  <path d="M104 226 C122 258 152 278 180 278 C208 278 238 258 256 226 C234 242 126 242 104 226 Z" fill="#B4BEEB"/>
+
+  <!-- Dark visor band -->
+  <rect x="114" y="152" width="132" height="72" rx="36" fill="#14172A"/>
+
+  <!-- Meme / ironic side-eye expression (>_>) -->
+  <!-- Left eye -->
+  <ellipse cx="154" cy="186" rx="11" ry="13" fill="#F7F4FF"/>
+  <circle cx="158" cy="187" r="6" fill="#FBBF24"/>
+  <rect x="141" y="172" width="26" height="10" rx="4" fill="#14172A"/>
+  <!-- Right eye -->
+  <ellipse cx="206" cy="186" rx="11" ry="13" fill="#F7F4FF"/>
+  <circle cx="210" cy="187" r="6" fill="#FBBF24"/>
+  <rect x="193" y="172" width="26" height="10" rx="4" fill="#14172A"/>
+  <!-- Cheeky small smirk -->
+  <path d="M172 206 Q182 211 190 203" stroke="#C4B2F5" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Front orbital ring -->
+  <path d="M76 218 C82 244 134 256 184 248 C234 240 290 214 284 188" stroke="#C4B2F5" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Little floating "С" crescent drone + "И" thruster badge -->
+  <path d="M274 114 A11 11 0 1 0 286 130 A8.5 8.5 0 1 1 274 114 Z" fill="#FBBF24"/>
+  <path d="M172 252 V264 L188 252 V264" stroke="#1B192E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

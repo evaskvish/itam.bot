@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400" fill="none">
+  <rect width="360" height="400" rx="20" fill="#0F1120"/>
+  <!-- Subtle Aurora glow -->
+  <circle cx="180" cy="180" r="120" fill="#7A81B9" opacity="0.10"/>
+
+  <!-- Shadow -->
+  <ellipse cx="180" cy="358" rx="56" ry="8" fill="#080912" opacity="0.7"/>
+
+  <!-- Smooth geometric pants -->
+  <path d="M148 258 L144 342 C144 346 168 346 172 342 L178 286 L182 286 L188 342 C192 346 216 346 216 342 L212 258 Z" fill="#1B192E"/>
+  <!-- Minimalist sneakers -->
+  <rect x="140" y="340" width="34" height="14" rx="7" fill="#B4BEEB"/>
+  <rect x="186" y="340" width="34" height="14" rx="7" fill="#B4BEEB"/>
+
+  <!-- Clean geometric hoodie (rounded capsule silhouette, no anime folds) -->
+  <path d="M126 172 C126 154 148 148 180 148 C212 148 234 154 234 172 L240 256 C240 264 220 268 180 268 C140 268 120 264 120 256 Z" fill="#2E2E52"/>
+  <!-- Left & right simple rounded arms -->
+  <path d="M128 164 C108 176 104 206 112 226 C117 236 130 236 136 226 L142 194" fill="#2E2E52"/>
+  <path d="M232 164 C252 176 256 206 248 226 C243 236 230 236 224 226 L218 194" fill="#2E2E52"/>
+  <!-- Minimalist hood collar -->
+  <path d="M144 150 C158 166 202 166 216 150 C204 142 156 142 144 150 Z" fill="#C4B2F5"/>
+
+  <!-- Minimalist "И" emblem on hoodie chest -->
+  <path d="M171 192 V210 L189 192 V210" stroke="#B4BEEB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Clean M-shaped minimalist hair/cap silhouette (NO spiky anime clutter) -->
+  <path d="M180 62
+           L148 38
+           C132 54 122 82 124 114
+           C126 134 140 146 180 146
+           C220 146 234 134 236 114
+           C238 82 228 54 212 38
+           Z" fill="#F7F4FF"/>
+  <!-- Soft inner lavender shadow -->
+  <path d="M132 126 C144 142 216 142 228 126 L224 140 C208 148 152 148 136 140 Z" fill="#C4B2F5"/>
+
+  <!-- Face screen / oval (clean, non-anime) -->
+  <rect x="140" y="84" width="80" height="54" rx="27" fill="#1B192E"/>
+
+  <!-- Simple friendly pill eyes + minimal smile (no anime iris/blush) -->
+  <rect x="159" y="102" width="8" height="14" rx="4" fill="#B4BEEB"/>
+  <rect x="193" y="102" width="8" height="14" rx="4" fill="#B4BEEB"/>
+  <path d="M172 123 Q180 129 188 123" stroke="#C4B2F5" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Minimalist "С" crescent moon badge on right peak -->
+  <path d="M214 58 A9 9 0 1 0 223 71 A7 7 0 1 1 214 58 Z" fill="#C4B2F5"/>
+</svg>

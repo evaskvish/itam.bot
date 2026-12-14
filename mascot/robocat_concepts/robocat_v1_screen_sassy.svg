@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400" fill="none">
+  <rect width="360" height="400" rx="20" fill="#0F1120"/>
+  <circle cx="180" cy="185" r="126" fill="#7A81B9" opacity="0.09"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="176" cy="356" rx="58" ry="9" fill="#080912" opacity="0.75"/>
+
+  <!-- Expressive curled cat tail with crescent "С" tip -->
+  <path d="M214 276 C258 278 286 244 276 206 C270 184 252 178 244 190" stroke="#C4B2F5" stroke-width="14" stroke-linecap="round"/>
+  <path d="M242 174 A11 11 0 1 0 255 190 A8.5 8.5 0 1 1 242 174 Z" fill="#FBBF24"/>
+
+  <!-- Standing cat legs / paws (soft organic curves) -->
+  <path d="M148 286 C144 314 142 336 146 348 C152 354 168 354 172 346 C174 334 172 308 172 288 Z" fill="#E2E6F7"/>
+  <path d="M188 288 C188 308 186 334 188 346 C192 354 208 354 214 348 C218 336 216 314 212 286 Z" fill="#E2E6F7"/>
+  <!-- Soft paw pads / toe lines -->
+  <path d="M146 340 Q158 344 172 340" stroke="#B4BEEB" stroke-width="3" stroke-linecap="round"/>
+  <path d="M188 340 Q202 344 214 340" stroke="#B4BEEB" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Expressive cat arms: left paw on hip (sassy), right paw raised -->
+  <path d="M138 212 C110 218 102 246 118 262 C126 270 138 264 138 252" stroke="#F2F5FF" stroke-width="18" stroke-linecap="round"/>
+  <path d="M222 212 C248 202 262 182 254 166" stroke="#F2F5FF" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="254" cy="166" r="10" fill="#C4B2F5"/>
+
+  <!-- Smooth pear-shaped robot cat torso -->
+  <path d="M140 198 C134 226 130 278 144 294 C156 306 204 306 216 294 C230 278 226 226 220 198 C206 186 154 186 140 198 Z" fill="#F2F5FF"/>
+  <!-- Lavender collar band -->
+  <path d="M142 196 C158 210 202 210 218 196 C206 186 154 186 142 196 Z" fill="#C4B2F5"/>
+  <!-- Chest screen badge with "И" -->
+  <rect x="156" y="224" width="48" height="38" rx="14" fill="#14172A"/>
+  <path d="M172 235 V251 L188 235 V251" stroke="#5EEAD4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Organic Cat Head with M-shaped Cat Ears -->
+  <path d="M180 86
+           C166 70 144 52 134 54
+           C124 68 122 92 124 110
+           C112 126 110 156 126 176
+           C140 194 162 200 180 200
+           C198 200 220 194 234 176
+           C250 156 248 126 236 110
+           C238 92 236 68 226 54
+           C216 52 194 70 180 86 Z" fill="#F2F5FF"/>
+  <!-- Inner ear triangles -->
+  <path d="M138 66 C133 76 132 88 134 98 L156 84 Z" fill="#C4B2F5"/>
+  <path d="M222 66 C227 76 228 88 226 98 L204 84 Z" fill="#C4B2F5"/>
+
+  <!-- Smooth curved cat-visor face -->
+  <path d="M130 128 C130 106 230 106 230 128 C232 162 214 184 180 184 C146 184 128 162 130 128 Z" fill="#14172A"/>
+
+  <!-- Ironic smug cat-bot face: one half-lidded eye, one raised brow + ":3" smirk -->
+  <ellipse cx="157" cy="146" rx="9" ry="7" fill="#5EEAD4"/>
+  <path d="M146 141 Q157 138 168 143" stroke="#14172A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M147 136 L167 140" stroke="#5EEAD4" stroke-width="2.6" stroke-linecap="round"/>
+
+  <ellipse cx="203" cy="145" rx="9" ry="9" fill="#5EEAD4"/>
+  <path d="M192 132 Q203 125 214 132" stroke="#5EEAD4" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Tiny cat nose & ":3" smirk -->
+  <polygon points="177,156 183,156 180,160" fill="#C4B2F5"/>
+  <path d="M170 163 Q175 168 180 163 Q185 168 192 161" stroke="#F7F4FF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
