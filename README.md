@@ -1,5 +1,39 @@
 # itam.bot
 
+Обновлённый Telegram Mini App для сообщества **IT at MISIS (ITAM)** — единая точка входа для студентов любых факультетов МИСИС к курсам, клубам, мероприятиям, менторам (`ITAM.Alumni`) и сервисам сообщества.
+
+## Идея и какие задачи решает
+
+Мы не придумывали функции с нуля, а переосмыслили UX действующего `ITAM.BOT` на основе опроса студентов (`n = 33`, подробнее — в [docs/pm_analytics_and_management.md](./docs/pm_analytics_and_management.md)):
+- **Единый главный экран** вместо разнесённых вкладок: ближайшие планы, быстрый вход в каталог, подбор по намерению («Что хочется?») и сервисы ITAM в одном окне.
+- **Каталог с поиском и фильтром по факультету/типу:** помогает студентам любого института МИСИС сразу увидеть доступные активности.
+- **Прозрачная запись и чекин:** явные статусы заявок (`confirmed`, `pending`, `rejected`, `cancelled`), чекин через QR на смартфоне или ручной ввод кода на ПК и Паспорт участия с начислением `+10 XP`.
+- **Единый доступ к сервисам ITAM:** клубы (`https://itatmisis.ru`), Telegram-канал (`https://t.me/itatmisis`), портал/база знаний (`https://info.itatmisis.ru`), менторы `ITAM.Alumni` и поиск участников.
+
+## Рабочее демо и бот
+
+- **Telegram-бот с Mini App:** *(ссылка будет добавлена после финального деплоя — см. issue #14, #15)*
+- **Публичное HTTPS-демо:** *(URL будет добавлен после финального деплоя — см. issue #15)*
+- **Локальный preview без Telegram:** при открытии фронтенда напрямую в браузере включается режим предпросмотра на подготовленных данных ([frontend/src/demo-data.ts](./frontend/src/demo-data.ts)).
+
+## Основные компоненты и архитектура
+
+- **`frontend/`** — клиент Telegram Mini App (`React` + `TypeScript` + `Vite`, дизайн-система `Aurora`, интеграция `Telegram WebApp SDK`, контракты в [frontend/src/api.ts](./frontend/src/api.ts) и [frontend/src/types.ts](./frontend/src/types.ts)).
+- **`itam-backend/`** — серверное API (`FastAPI` + `PostgreSQL` + `Alembic`): проверка `Telegram.WebApp.initData` (HMAC + защита от replay), защита мест от конкурентных записей на уровне БД, атомарный чекин + XP-журнал, rate limiter (см. [itam-backend/docs/ARCHITECTURE.md](./itam-backend/docs/ARCHITECTURE.md) и [itam-backend/docs/API.md](./itam-backend/docs/API.md)).
+- **`docs/`** — продуктовая аналитика, результаты опроса, структура презентации и текст выступления ([pm_analytics_and_management.md](./docs/pm_analytics_and_management.md), [final_presentation_structure.md](./docs/final_presentation_structure.md), [speaker_script.md](./docs/speaker_script.md)).
+
+## Данные и сценарий для проверки
+
+При запуске с `ITAM_ENVIRONMENT=demo` (по умолчанию в Docker Compose) `python -m itam.seed` наполняет базу подготовленными данными с реальными названиями клубов и ссылками ITAM (`Клубные дни ITAM (Открытая встреча)`, `Встреча Хакатон-клуба`, `Вайбатон ITAM`, `Курс AI Knowledge Club: ML & DL`, `GameDev клуб ITAM`, `Курс по продуктовому дизайну` [ИКН], `CTF клуб ITAM` [ИНМ] и др.):
+
+1. **Поиск и фильтрация:** откройте **Каталог**, проверьте поиск и фильтр по факультету (`ИКН`, `ИНМ`) или типу (`event`, `course`, `club`).
+2. **Запись и планы:** добавьте событие в **Мои планы**, запишитесь в 1 клик или подайте заявку с анкетой и проверьте обновление статуса.
+3. **Чекин и `+10 XP`:**
+   - убедитесь, что окно чекина открыто (при необходимости обновите в контейнере: `docker compose exec api python -m itam.seed --refresh-checkin`);
+   - организатор с Telegram ID из `ITAM_ADMIN_TELEGRAM_IDS` выпускает чекин-токен (`POST /api/v1/sessions/{session_id}/checkin-tokens`);
+   - участник проходит чекин через QR-сканер на телефоне или ввод токена вручную на ПК и получает `+10 XP` в Паспорте участия.
+4. **Сервисы и менторы:** на Главной перейдите к сервисам ITAM или отправьте запрос ментору `ITAM.Alumni`.
+
 ## Запуск фронтенда и backend
 
 Нужны Docker Desktop и запущенный Docker Engine. Скопируйте `.env.example` в `.env`,
