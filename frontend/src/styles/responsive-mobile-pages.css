@@ -1,0 +1,393 @@
+@media (max-width: 600px) {
+  .page-heading-row {
+    min-height: 0;
+    align-items: flex-end;
+    margin-bottom: 18px;
+  }
+
+  .catalog-count,
+  .plans-total {
+    gap: 5px;
+    padding-bottom: 5px;
+  }
+
+  .catalog-count strong,
+  .plans-total strong {
+    font-size: 22px;
+  }
+
+  .catalog-count span,
+  .plans-total span {
+    font-size: 7px;
+  }
+
+  .catalog-toolbar {
+    gap: 6px;
+  }
+
+  .search-box {
+    height: 41px;
+    gap: 6px;
+    padding: 0 9px;
+  }
+
+  .search-box input {
+    font-size: 9px;
+  }
+
+  .search-box kbd {
+    display: none;
+  }
+
+  .filter-toggle {
+    gap: 5px;
+    padding: 0 9px;
+    font-size: 8px;
+  }
+
+  .filter-row {
+    min-height: 51px;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .filter-pills {
+    gap: 1px;
+  }
+
+  .filter-pill {
+    min-height: 26px;
+    padding: 0 7px;
+    font-size: 8px;
+  }
+
+  .select-wrap {
+    gap: 3px;
+    font-size: 8px;
+  }
+
+  .select-wrap > span {
+    display: none;
+  }
+
+  .select-wrap select {
+    max-width: 98px;
+    font-size: 8px;
+  }
+
+  .activity-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .activity-art {
+    height: 155px;
+  }
+
+  .activity-art-title {
+    max-width: 70%;
+    font-size: 23px;
+  }
+
+  .activity-card-content {
+    padding: 11px 12px;
+  }
+
+  .activity-card-title {
+    font-size: 14px;
+  }
+
+  .activity-card-content > p {
+    font-size: 9px;
+  }
+
+  .plan-row {
+    grid-template-columns: 43px minmax(0, 1fr) 25px;
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .plan-date {
+    width: 42px;
+    height: 49px;
+  }
+
+  .plan-row-main > span:last-child {
+    max-width: 210px;
+  }
+
+  .plan-status {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: -6px;
+    font-size: 8px;
+  }
+
+  .plan-row-arrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .plan-remove {
+    display: none;
+  }
+
+  .plans-tip {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .plans-tip strong {
+    font-size: 9px;
+  }
+
+  .plans-tip span {
+    font-size: 8px;
+  }
+
+  .community-doodle {
+    width: 64px;
+    height: 59px;
+  }
+
+  .community-doodle > svg:first-child {
+    width: 21px;
+  }
+
+  .community-doodle span {
+    font-size: 7px;
+  }
+
+  .community-tabs {
+    gap: 16px;
+  }
+
+  .directory-intro {
+    min-height: 250px;
+    align-items: flex-start;
+    padding: 21px;
+  }
+
+  .directory-intro > div:first-child {
+    max-width: 78%;
+  }
+
+  .directory-intro h2 {
+    font-size: 24px;
+  }
+
+  .directory-intro p {
+    max-width: 240px;
+    font-size: 9px;
+  }
+
+  .mentor-illustration {
+    top: auto;
+    bottom: -27px;
+    width: 180px;
+    height: 133px;
+    opacity: 0.67;
+  }
+
+  .mentor-orbit {
+    top: 4px;
+    right: 12px;
+    width: 112px;
+    height: 112px;
+  }
+
+  .mentor-person {
+    top: 22px;
+    right: 40px;
+    width: 68px;
+    height: 68px;
+    font-size: 36px;
+  }
+
+  .mentor-illustration > span {
+    right: 12px;
+    bottom: 31px;
+    font-size: 8px;
+  }
+
+  .mentor-grid,
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mentor-card {
+    display: grid;
+    grid-template-columns: 85px 1fr;
+  }
+
+  .mentor-avatar {
+    height: 100%;
+    min-height: 126px;
+  }
+
+  .mentor-avatar > span:first-child {
+    width: 43px;
+    height: 43px;
+  }
+
+  .mentor-presence {
+    right: 17px;
+    bottom: 40px;
+  }
+
+  .mentor-card-content {
+    padding: 10px;
+  }
+
+  .service-card {
+    min-height: 190px;
+  }
+
+  .service-card-icon {
+    margin-top: 11px;
+  }
+
+  .person-card {
+    grid-template-columns: 38px minmax(0, 1fr) 25px;
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .person-avatar {
+    width: 37px;
+    height: 37px;
+  }
+
+  .person-card p {
+    max-width: 235px;
+    font-size: 8px;
+  }
+
+  .profile-cover {
+    min-height: 153px;
+    padding: 16px;
+  }
+
+  .profile-identity {
+    gap: 11px;
+  }
+
+  .profile-avatar-large {
+    width: 57px;
+    height: 57px;
+    font-size: 22px;
+  }
+
+  .profile-identity h2 {
+    font-size: 17px;
+  }
+
+  .profile-cover-badge {
+    position: absolute;
+    right: 12px;
+    bottom: 11px;
+    padding: 6px 7px;
+    font-size: 7px;
+  }
+
+  .passport-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .passport-card {
+    min-height: 132px;
+    padding: 11px;
+  }
+
+  .passport-card:last-child {
+    grid-column: 1 / -1;
+    min-height: 105px;
+  }
+
+  .passport-card > strong {
+    margin-top: 11px;
+    font-size: 28px;
+  }
+
+  .passport-note {
+    align-items: flex-start;
+    padding: 10px;
+  }
+
+  .passport-note p {
+    font-size: 8px;
+  }
+
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .dialog-card {
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: 14px 14px 0 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .dialog-art {
+    height: 135px;
+  }
+
+  .dialog-body {
+    padding: 15px 17px 19px;
+  }
+
+  .dialog-body h2,
+  .request-dialog h2 {
+    font-size: 21px;
+  }
+
+  .dialog-meta-grid {
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .dialog-meta-grid span {
+    font-size: 10px;
+  }
+
+  .dialog-actions-sticky {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    margin: 0 -17px -19px;
+    padding: 10px 17px max(10px, env(safe-area-inset-bottom));
+    background: rgba(255, 254, 250, 0.96);
+    box-shadow: 0 -5px 15px rgba(30, 32, 27, 0.04);
+  }
+
+  .dialog-actions .button {
+    flex: 1;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+
+  .request-dialog {
+    padding: 24px 19px;
+  }
+
+  .checkin-dialog {
+    width: 100%;
+    padding: 20px 20px 23px;
+  }
+
+  .checkin-graphic {
+    margin: -20px -20px 18px;
+  }
+
+  .toast-message {
+    right: 12px;
+    bottom: 81px;
+    left: 12px;
+    max-width: none;
+    justify-content: center;
+  }
+}

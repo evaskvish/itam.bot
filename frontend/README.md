@@ -1,9 +1,17 @@
 # ITAM.BOT frontend
 
-React + TypeScript + Vite frontend for the Telegram Mini App. The screens follow the
-recommended **Aurora** direction from `ITAM_BOT_Дизайн_Космос.pptx`: deep blue
-surfaces, a lavender-to-blue gradient feature card, intent-based recommendations,
-compact activity lists, plans, community and participation passport.
+React + TypeScript + Vite frontend for the ITAM.BOT Telegram Mini App. The visual
+system follows the **Pulse** direction from the project design deck: charcoal
+backgrounds, layered graphite surfaces, lavender actions, and warm peach accents.
+The interface uses the system sans stack (Inter when available) so it stays smooth
+and readable without loading a remote font.
+## Visual system
+
+- Background: `#111117`; primary surface: `#24232F`; raised surface: `#302F3A`.
+- Main text: `#F4F2FB`; muted text: `#A7A5BC`; dividers: `#3B3A45`.
+- Primary accent: lavender `#BCA7FF`; secondary accent: peach `#FFBC8A`.
+- Typography: Inter with native system fallbacks; headings use medium weight and
+  slightly tightened tracking. The design avoids external font requests.
 
 ## Local development
 

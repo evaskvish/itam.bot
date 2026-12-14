@@ -480,40 +480,40 @@ export function useAppController() {
       if (params.bg_color) {
         root.style.setProperty('--tg-bg-color', params.bg_color)
         root.style.setProperty('--paper', params.bg_color)
-        root.style.setProperty('--aurora-bg', params.bg_color)
+        root.style.setProperty('--pulse-bg', params.bg_color)
         const hex = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(params.bg_color)
         if (hex) {
           const channels = hex.slice(1).map((channel) => Number.parseInt(channel, 16) / 255)
           const luminance = channels
             .map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
             .reduce((total, channel, index) => total + channel * [0.2126, 0.7152, 0.0722][index], 0)
-          root.style.setProperty('--aurora-color-scheme', luminance > 0.45 ? 'light' : 'dark')
+          root.style.setProperty('--pulse-color-scheme', luminance > 0.45 ? 'light' : 'dark')
         }
       }
       if (params.text_color) {
         root.style.setProperty('--tg-text-color', params.text_color)
         root.style.setProperty('--ink', params.text_color)
-        root.style.setProperty('--aurora-text', params.text_color)
+        root.style.setProperty('--pulse-text', params.text_color)
       }
       if (params.hint_color) {
         root.style.setProperty('--tg-hint-color', params.hint_color)
         root.style.setProperty('--muted', params.hint_color)
-        root.style.setProperty('--aurora-muted', params.hint_color)
+        root.style.setProperty('--pulse-muted', params.hint_color)
       }
       if (params.button_color) {
         root.style.setProperty('--tg-button-color', params.button_color)
         root.style.setProperty('--lime', params.button_color)
         root.style.setProperty('--purple', params.button_color)
-        root.style.setProperty('--aurora-lavender', params.button_color)
+        root.style.setProperty('--pulse-lavender', params.button_color)
       }
-      if (params.button_text_color) root.style.setProperty('--aurora-button-text', params.button_text_color)
-      if (params.link_color) root.style.setProperty('--aurora-blue', params.link_color)
+      if (params.button_text_color) root.style.setProperty('--pulse-button-text', params.button_text_color)
+      if (params.link_color) root.style.setProperty('--pulse-warm', params.link_color)
       if (params.button_text_color) root.style.setProperty('--tg-button-text-color', params.button_text_color)
       if (params.secondary_bg_color) {
         root.style.setProperty('--tg-secondary-bg-color', params.secondary_bg_color)
         root.style.setProperty('--panel', params.secondary_bg_color)
-        root.style.setProperty('--aurora-surface', params.secondary_bg_color)
-        root.style.setProperty('--aurora-surface-raised', params.secondary_bg_color)
+        root.style.setProperty('--pulse-surface', params.secondary_bg_color)
+        root.style.setProperty('--pulse-surface-raised', params.secondary_bg_color)
       }
       if (params.bg_color) {
         const hex = params.bg_color.replace('#', '')

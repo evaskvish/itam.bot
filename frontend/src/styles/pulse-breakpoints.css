@@ -1,0 +1,159 @@
+@media (max-width: 820px) {
+  .theme-pulse .activity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .theme-pulse .activity-card {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .theme-pulse .activity-art {
+    min-height: 92px;
+    height: auto;
+    padding: 7px;
+  }
+
+  .theme-pulse .activity-art-top {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+  }
+
+  .theme-pulse .activity-art-top > span,
+  .theme-pulse .activity-art-title,
+  .theme-pulse .activity-art-footer {
+    display: none;
+  }
+
+  .theme-pulse .activity-art-shape,
+  .theme-pulse .activity-art-1 .activity-art-shape,
+  .theme-pulse .activity-art-2 .activity-art-shape,
+  .theme-pulse .activity-art-3 .activity-art-shape {
+    top: 50%;
+    right: 50%;
+    width: 43px;
+    height: 43px;
+    border-style: solid;
+    border-radius: 50%;
+    box-shadow: 0 0 0 8px rgba(236, 229, 255, 0.08);
+    transform: translate(50%, -50%);
+  }
+
+  .theme-pulse .save-button {
+    width: 22px;
+    height: 22px;
+  }
+
+  .theme-pulse .activity-card-content {
+    min-width: 0;
+    padding: 9px 11px;
+  }
+
+  .theme-pulse .activity-card-title {
+    margin-top: 5px;
+  }
+
+  .theme-pulse .activity-card-content > p {
+    min-height: 0;
+    margin: 4px 0 6px;
+  }
+
+  .theme-pulse .activity-card-meta {
+    margin-top: 5px;
+  }
+
+  .theme-pulse .home-hero {
+    min-height: 310px;
+    border-radius: 16px;
+  }
+
+  .theme-pulse .hero-copy {
+    width: 100%;
+    padding: 20px 17px;
+  }
+
+  .theme-pulse .hero-copy h2 {
+    max-width: 68%;
+    font-size: 25px;
+  }
+
+  .theme-pulse .hero-copy > p {
+    max-width: 70%;
+  }
+
+  .theme-pulse .hero-card-meta {
+    display: flex;
+    max-width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .theme-pulse .wave {
+    display: none;
+  }
+
+  .theme-pulse .hero-actions {
+    max-width: 80%;
+  }
+
+  .theme-pulse .hero-art {
+    right: -15px;
+    bottom: 0;
+    top: auto;
+    width: 53%;
+    height: 153px;
+    opacity: 0.62;
+  }
+
+  .theme-pulse .dialog-actions-sticky {
+    background: rgba(25, 26, 45, 0.97);
+  }
+}
+
+@media (max-width: 600px) {
+  .theme-pulse .app-shell {
+    min-width: 0;
+  }
+
+  .theme-pulse .page-heading-row {
+    align-items: flex-start;
+  }
+
+  .theme-pulse .catalog-count {
+    display: none;
+  }
+
+  .theme-pulse .catalog-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .theme-pulse .search-box {
+    flex-basis: 100%;
+  }
+
+  .theme-pulse .filter-toggle {
+    margin-left: auto;
+  }
+
+  .theme-pulse .filter-row {
+    flex-wrap: wrap;
+  }
+
+  .theme-pulse .filter-pills {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .theme-pulse .select-wrap {
+    flex: 1 0 100%;
+    justify-content: flex-end;
+  }
+
+  .theme-pulse .select-wrap select {
+    width: 100%;
+    max-width: none;
+  }
+}

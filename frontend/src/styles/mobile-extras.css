@@ -1,0 +1,28 @@
+@media (max-width: 600px) {
+  .mascot-bubble {
+    align-items: flex-start;
+  }
+
+  .mascot-bubble small {
+    display: none;
+  }
+
+  .passport-stickers {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sticker-list {
+    width: 100%;
+  }
+
+  .passport-sticker {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .organizer-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

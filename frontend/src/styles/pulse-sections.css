@@ -1,0 +1,268 @@
+.theme-pulse .activity-art-0,
+.theme-pulse .activity-art-1,
+.theme-pulse .activity-art-2,
+.theme-pulse .activity-art-3 {
+  color: #f4f2fb;
+  background: linear-gradient(135deg, #41364F, #31343F);
+}
+
+.theme-pulse .activity-art-1 {
+  background: linear-gradient(135deg, #35303E, #FFBC8A);
+}
+
+.theme-pulse .activity-art-2 {
+  background: linear-gradient(135deg, #41364F, #3D3345);
+}
+
+.theme-pulse .activity-art-3 {
+  background: linear-gradient(135deg, #2C3338, #3C414B);
+}
+
+.theme-pulse .activity-art-shape {
+  border-color: rgba(236, 229, 255, 0.38);
+}
+
+.theme-pulse .activity-art-1 .activity-art-shape,
+.theme-pulse .activity-art-2 .activity-art-shape {
+  border-color: rgba(236, 229, 255, 0.48);
+}
+
+.theme-pulse .save-button {
+  border-color: rgba(236, 229, 255, 0.34);
+  color: #f7f4ff;
+  background: rgba(15, 17, 32, 0.36);
+}
+
+.theme-pulse .save-button:hover,
+.theme-pulse .save-button-active {
+  color: #211b36;
+  background: var(--pulse-lavender);
+}
+
+.theme-pulse .empty-state,
+.theme-pulse .empty-panel {
+  border-color: #42425e;
+  color: var(--pulse-muted);
+  background: rgba(32, 32, 55, 0.72);
+}
+
+.theme-pulse .empty-state-icon {
+  color: #e4dbff;
+  background: #35303E;
+}
+
+.theme-pulse .plans-tip {
+  background: #24232F;
+}
+
+.theme-pulse .community-tabs {
+  border-color: var(--pulse-line);
+}
+
+.theme-pulse .community-tabs button {
+  color: #b0aec4;
+}
+
+.theme-pulse .community-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid #42425e;
+  border-radius: 8px;
+  color: #d6d2e7;
+  background: var(--pulse-surface);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-pulse .community-tabs .community-tab-active {
+  color: var(--pulse-text);
+}
+
+.theme-pulse .community-tabs button span {
+  color: #d9d2ec;
+  background: #373753;
+}
+
+.theme-pulse .community-back:hover {
+  border-color: #6d628e;
+  color: var(--pulse-lavender);
+  background: #292940;
+}
+
+.theme-pulse .directory-intro,
+.theme-pulse .profile-cover {
+  border: 1px solid var(--pulse-line);
+  color: var(--pulse-text);
+  background:
+    radial-gradient(ellipse at 82% 24%, rgba(119, 148, 199, 0.3), transparent 38%),
+    linear-gradient(120deg, #24232F, #292342);
+}
+
+.theme-pulse .directory-intro-kicker,
+.theme-pulse .directory-intro h2 em,
+.theme-pulse .mentor-request-link,
+.theme-pulse .service-card-bottom a {
+  color: var(--pulse-lavender);
+}
+
+.theme-pulse .directory-intro h2,
+.theme-pulse .profile-identity h2 {
+  color: var(--pulse-text);
+}
+
+.theme-pulse .directory-intro p,
+.theme-pulse .profile-kicker,
+.theme-pulse .profile-identity div > span:last-child,
+.theme-pulse .directory-heading > span,
+.theme-pulse .mentor-card-top,
+.theme-pulse .service-card-top,
+.theme-pulse .service-card-bottom,
+.theme-pulse .person-card div:nth-child(2) > span,
+.theme-pulse .privacy-note {
+  color: var(--pulse-muted);
+}
+
+.theme-pulse .mentor-orbit,
+.theme-pulse .profile-cover-orbit {
+  border-color: rgba(196, 178, 245, 0.48);
+  box-shadow: 0 0 0 19px rgba(196, 178, 245, 0.07), 0 0 0 38px rgba(119, 148, 199, 0.05);
+}
+
+.theme-pulse .mentor-person {
+  color: #211b36;
+  background: var(--pulse-lavender);
+}
+
+.theme-pulse .mentor-illustration > span {
+  color: #d8ccff;
+}
+
+.theme-pulse .mentor-avatar,
+.theme-pulse .mentor-avatar-1,
+.theme-pulse .mentor-avatar-2,
+.theme-pulse .person-avatar,
+.theme-pulse .person-avatar-1,
+.theme-pulse .person-avatar-2,
+.theme-pulse .person-avatar-3 {
+  color: #e6ddff;
+  background: #35303E;
+}
+
+.theme-pulse .mentor-presence {
+  border-color: var(--pulse-surface);
+}
+
+.theme-pulse .synthetic-tag {
+  color: #d9d1ee;
+  background: #373753;
+}
+
+.theme-pulse .mentor-request-link:disabled {
+  color: #85839a;
+}
+
+.theme-pulse .service-card-0,
+.theme-pulse .service-card-1,
+.theme-pulse .service-card-2 {
+  background: var(--pulse-surface);
+}
+
+.theme-pulse .service-card-icon {
+  border-color: #4a4965;
+  color: #ddd4fa;
+  background: #35303E;
+}
+
+.theme-pulse .person-card > button {
+  border-color: #474660;
+  color: #d1cde0;
+}
+
+.theme-pulse .privacy-note > span {
+  color: #211b36;
+  background: var(--pulse-lavender);
+}
+
+.theme-pulse .profile-cover {
+  border-radius: 20px;
+}
+
+.theme-pulse .profile-avatar-large {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #211b36;
+  background: var(--pulse-lavender);
+}
+
+.theme-pulse .profile-cover-badge {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #eee9ff;
+  background: rgba(15, 17, 32, 0.42);
+}
+
+.theme-pulse .passport-xp,
+.theme-pulse .passport-visits,
+.theme-pulse .passport-plans,
+.theme-pulse .passport-note {
+  border-color: var(--pulse-line);
+  background: var(--pulse-surface);
+}
+
+.theme-pulse .passport-label,
+.theme-pulse .passport-card > strong small {
+  color: var(--pulse-lavender);
+}
+
+.theme-pulse .passport-xp .passport-label,
+.theme-pulse .note-star {
+  color: var(--pulse-warm);
+}
+
+.theme-pulse .visit-stamps span {
+  color: #211b36;
+  background: var(--pulse-lavender);
+}
+
+.theme-pulse .xp-decoration,
+.theme-pulse .plans-decoration {
+  color: rgba(196, 178, 245, 0.14);
+}
+
+.theme-pulse .passport-note p {
+  color: var(--pulse-muted);
+}
+
+.theme-pulse .passport-note strong {
+  color: var(--pulse-text);
+}
+
+.theme-pulse .passport-strip {
+  border-color: var(--pulse-line);
+  border-radius: 12px;
+  background: var(--pulse-surface);
+}
+
+.theme-pulse .passport-strip-copy > span {
+  background: var(--pulse-lavender);
+}
+
+.theme-pulse .passport-strip-copy strong,
+.theme-pulse .passport-strip-stats strong {
+  color: var(--pulse-text);
+}
+
+.theme-pulse .passport-strip-copy small,
+.theme-pulse .passport-strip-stats span {
+  color: var(--pulse-muted);
+}
+
+.theme-pulse .passport-strip-stats {
+  border-color: #45445f;
+}
+
+.theme-pulse .passport-strip-stats small {
+  color: var(--pulse-warm);
+}
+

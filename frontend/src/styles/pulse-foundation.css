@@ -1,0 +1,199 @@
+/* Визуальная система Pulse из презентации «ITAM.BOT Дизайн Космос». */
+:root {
+  color-scheme: var(--pulse-color-scheme, dark);
+  --pulse-bg: #111117;
+  --pulse-surface: #24232F;
+  --pulse-surface-raised: #302F3A;
+  --pulse-line: #3B3A45;
+  --pulse-text: #f4f2fb;
+  --pulse-muted: #a7a5bc;
+  --pulse-lavender: #BCA7FF;
+  --pulse-warm: #FFBC8A;
+  --pulse-button-text: #211b36;
+  --pulse-gradient: linear-gradient(118deg, #393447 0%, #302E3A 54%, #313035 100%);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--pulse-bg);
+}
+
+body {
+  color: var(--pulse-text);
+}
+
+.theme-pulse {
+  color: var(--pulse-text);
+  background: var(--pulse-bg);
+}
+
+.theme-pulse :is(h1, h2, h3) {
+  font-family: var(--heading);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.theme-pulse .sidebar {
+  border-color: #312F3A;
+  background: #17161E;
+}
+
+.theme-pulse .brand-lockup,
+.theme-pulse .breadcrumb strong,
+.theme-pulse .profile-summary strong {
+  color: var(--pulse-text);
+}
+
+.theme-pulse .brand-mark {
+  color: #201a35;
+  background: var(--pulse-lavender);
+}
+
+.theme-pulse .brand-dot,
+.theme-pulse .wave,
+.theme-pulse .heading-period {
+  color: var(--pulse-warm);
+}
+
+.theme-pulse .sidebar-label,
+.theme-pulse .breadcrumb,
+.theme-pulse .eyebrow,
+.theme-pulse .today-date span {
+  color: #8588a6;
+}
+
+.theme-pulse .nav-item,
+.theme-pulse .profile-summary small,
+.theme-pulse .sidebar-profile-arrow {
+  color: #b0aec4;
+}
+
+.theme-pulse .nav-item:hover,
+.theme-pulse .nav-item-active {
+  color: var(--pulse-text);
+  background: #24232F;
+}
+
+.theme-pulse .nav-item-active::before,
+.theme-pulse .community-tab-active::after {
+  background: var(--pulse-lavender);
+}
+
+.theme-pulse .nav-count {
+  color: #e6dcff;
+  background: #3a3455;
+}
+
+.theme-pulse .sidebar-promo,
+.theme-pulse .stat-card,
+.theme-pulse .stat-card-lime {
+  color: var(--pulse-text);
+  background: #24232F;
+}
+
+.theme-pulse .promo-spark,
+.theme-pulse .avatar {
+  color: #211b36;
+  background: var(--pulse-lavender);
+}
+
+.theme-pulse .sidebar-promo button {
+  color: var(--pulse-lavender);
+}
+
+.theme-pulse .promo-orbit {
+  border-color: rgba(196, 178, 245, 0.24);
+}
+
+.theme-pulse .sidebar-profile {
+  border-color: #312F3A;
+}
+
+.theme-pulse .topbar {
+  border-color: #312F3A;
+  background: rgba(15, 17, 32, 0.94);
+}
+
+.theme-pulse .checkin-trigger,
+.theme-pulse .filter-toggle,
+.theme-pulse .search-box,
+.theme-pulse .select-wrap select {
+  border-color: #3a3b56;
+  color: #e8e6f4;
+  background: #24232F;
+}
+
+.theme-pulse .checkin-trigger:hover,
+.theme-pulse .filter-toggle-active {
+  border-color: #76699c;
+  background: #292844;
+}
+
+.theme-pulse .checkin-trigger svg {
+  color: var(--pulse-lavender);
+}
+
+.theme-pulse .eyebrow-dot {
+  color: var(--pulse-lavender);
+  background-color: var(--pulse-lavender);
+}
+
+.theme-pulse .preview-notice {
+  color: #d4d0e5;
+  background: #24243b;
+}
+
+.theme-pulse .preview-notice strong,
+.theme-pulse .welcome-line h1,
+.theme-pulse .page-heading-row h1,
+.theme-pulse .section-heading h2 {
+  color: var(--pulse-text);
+}
+
+.theme-pulse .preview-pulse {
+  background: var(--pulse-warm);
+  box-shadow: 0 0 0 3px rgba(119, 148, 199, 0.18);
+}
+
+.theme-pulse .preview-notice-help,
+.theme-pulse .welcome-subtitle,
+.theme-pulse .page-heading-row p,
+.theme-pulse .today-date strong {
+  color: var(--pulse-muted);
+}
+
+.theme-pulse .intent-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.theme-pulse .intent-switcher button {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  padding: 0 11px;
+  border: 1px solid #42435f;
+  border-radius: 999px;
+  color: #cbc9dc;
+  background: rgba(32, 32, 55, 0.7);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-pulse .intent-switcher button:hover {
+  border-color: var(--pulse-lavender);
+  color: #fff;
+}
+
+.theme-pulse .intent-switcher button.intent-active {
+  border-color: var(--pulse-lavender);
+  color: #211b36;
+  background: var(--pulse-lavender);
+}
+

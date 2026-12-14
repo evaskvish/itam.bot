@@ -1,0 +1,224 @@
+
+.theme-pulse .stat-card,
+.theme-pulse .stat-card-lime,
+.theme-pulse .stat-card-text,
+.theme-pulse .recommendation-card,
+.theme-pulse .upcoming-row,
+.theme-pulse .shortcut-card,
+.theme-pulse .activity-card,
+.theme-pulse .plan-row,
+.theme-pulse .profile-action-card,
+.theme-pulse .person-card,
+.theme-pulse .mentor-card,
+.theme-pulse .service-card,
+.theme-pulse .passport-card,
+.theme-pulse .passport-note,
+.theme-pulse .plans-tip {
+  border-color: var(--pulse-line);
+  color: var(--pulse-text);
+  background: var(--pulse-surface);
+}
+
+.theme-pulse .stat-card strong,
+.theme-pulse .stat-sentence,
+.theme-pulse .section-heading h2,
+.theme-pulse .recommendation-content h3,
+.theme-pulse .activity-card-title,
+.theme-pulse .upcoming-info strong,
+.theme-pulse .plan-row-main strong,
+.theme-pulse .directory-heading h2,
+.theme-pulse .mentor-card h3,
+.theme-pulse .service-card h3,
+.theme-pulse .person-card h3,
+.theme-pulse .profile-identity h2,
+.theme-pulse .passport-card > strong,
+.theme-pulse .empty-state h3,
+.theme-pulse .shortcut-card strong,
+.theme-pulse .profile-action-card strong,
+.theme-pulse .plans-tip strong {
+  color: var(--pulse-text);
+}
+
+.theme-pulse .stat-card > div:nth-child(2) > span,
+.theme-pulse .stat-note,
+.theme-pulse .stat-card-text,
+.theme-pulse .recommendation-content > p,
+.theme-pulse .upcoming-info > span:last-child,
+.theme-pulse .activity-card-content > p,
+.theme-pulse .plan-row-main > span:last-child,
+.theme-pulse .directory-heading p,
+.theme-pulse .mentor-card p,
+.theme-pulse .service-card p,
+.theme-pulse .person-card p,
+.theme-pulse .passport-card > span:last-of-type,
+.theme-pulse .shortcut-card small,
+.theme-pulse .profile-action-card small,
+.theme-pulse .plans-tip span {
+  color: var(--pulse-muted);
+}
+
+.theme-pulse .stat-icon,
+.theme-pulse .stat-icon-purple,
+.theme-pulse .shortcut-icon,
+.theme-pulse .shortcut-people .shortcut-icon,
+.theme-pulse .shortcut-services .shortcut-icon,
+.theme-pulse .plans-tip-icon,
+.theme-pulse .profile-action-icon {
+  color: #ded3ff;
+  background: #35303E;
+}
+
+.theme-pulse .stat-sentence span,
+.theme-pulse .passport-strip-copy > span {
+  color: #211b36;
+  background: var(--pulse-lavender);
+}
+
+.theme-pulse .stat-card > button {
+  color: #d0cae1;
+}
+
+.theme-pulse .stat-card > button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.theme-pulse .recommendation-art {
+  background:
+    radial-gradient(circle at 74% 28%, rgba(196, 178, 245, 0.58), transparent 40%),
+    linear-gradient(135deg, #41364F, #31343F);
+}
+
+.theme-pulse .recommendation-art-circle {
+  border-color: rgba(229, 220, 255, 0.65);
+  box-shadow: 0 0 0 18px rgba(196, 178, 245, 0.09), 0 0 0 36px rgba(119, 148, 199, 0.08);
+}
+
+.theme-pulse .recommendation-art-number,
+.theme-pulse .recommendation-art-bottom,
+.theme-pulse .recommendation-art-text {
+  color: #f1eaff;
+}
+
+.theme-pulse .recommendation-topline > span,
+.theme-pulse .recommendation-topline button,
+.theme-pulse .activity-card-meta,
+.theme-pulse .plan-row-kicker,
+.theme-pulse .catalog-results-heading,
+.theme-pulse .catalog-results-heading span:last-child {
+  color: var(--pulse-muted);
+}
+
+.theme-pulse .recommendation-topline button,
+.theme-pulse .search-box kbd,
+.theme-pulse .tag,
+.theme-pulse .participation-tag,
+.theme-pulse .status-tag {
+  border-color: #42425e;
+  color: #cbc7dc;
+  background: #292940;
+}
+
+.theme-pulse .tag-dark,
+.theme-pulse .participation-one_click {
+  color: #211b36;
+  background: var(--pulse-lavender);
+}
+
+.theme-pulse .participation-application,
+.theme-pulse .registration-notice {
+  border-color: #5b4f7d;
+  color: #e1d6ff;
+  background: #342d4e;
+}
+
+.theme-pulse .status-tag {
+  color: #d6cbff;
+  background: #383253;
+}
+
+.theme-pulse .mini-meta span,
+.theme-pulse .mini-meta svg,
+.theme-pulse .activity-card-meta svg,
+.theme-pulse .upcoming-time,
+.theme-pulse .upcoming-arrow {
+  color: #b8b5cc;
+}
+
+.theme-pulse .upcoming-row:hover,
+.theme-pulse .shortcut-card:hover,
+.theme-pulse .activity-card:hover,
+.theme-pulse .plan-row:hover {
+  border-color: #7770a0;
+  box-shadow: 0 10px 24px rgba(3, 5, 16, 0.24);
+}
+
+.theme-pulse .upcoming-date,
+.theme-pulse .plan-date,
+.theme-pulse .plan-date-1,
+.theme-pulse .plan-date-2 {
+  color: #e7deff;
+  background: #35303E;
+}
+
+.theme-pulse .upcoming-date span,
+.theme-pulse .upcoming-info .upcoming-kind,
+.theme-pulse .plan-status,
+.theme-pulse .plan-row-arrow,
+.theme-pulse .plan-remove,
+.theme-pulse .activity-card-meta {
+  color: #b1aec5;
+}
+
+.theme-pulse .plan-status-confirmed .status-dot {
+  background: #91c78c;
+}
+
+.theme-pulse .plan-status-pending .status-dot {
+  background: #e7b77d;
+}
+
+.theme-pulse .plan-status-rejected .status-dot {
+  background: #dd898b;
+}
+
+.theme-pulse .filter-pill {
+  color: #b0aec4;
+}
+
+.theme-pulse .filter-pill:hover,
+.theme-pulse .filter-toggle-active {
+  border-color: #555476;
+  color: #f4f2fb;
+  background: #292940;
+}
+
+.theme-pulse .filter-pill-active {
+  border-color: var(--pulse-lavender);
+  color: #211b36;
+  background: var(--pulse-lavender);
+}
+
+.theme-pulse .filter-row,
+.theme-pulse .activity-card-meta {
+  border-color: #3B3A45;
+}
+
+.theme-pulse .search-box input {
+  color: var(--pulse-text);
+}
+
+.theme-pulse .search-box input::placeholder,
+.theme-pulse .select-wrap,
+.theme-pulse .select-wrap select {
+  color: #a7a5bc;
+}
+
+.theme-pulse .activity-grid {
+  gap: 12px;
+}
+
+.theme-pulse .activity-card {
+  overflow: hidden;
+  border-radius: 12px;
+}
+

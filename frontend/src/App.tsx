@@ -4,7 +4,7 @@ import { ActivityDialog, CheckinDialog, MemberDialog } from './components/dialog
 import { useAppController } from './hooks/useAppController'
 import type { Page } from './app-types'
 import './App.css'
-import './Aurora.css'
+import './Pulse.css'
 
 const navigation: { id: Page; label: string; icon: typeof Home }[] = [
   { id: 'home', label: 'Главная', icon: Home },
@@ -64,7 +64,7 @@ function App() {
   const faculties = [...new Set(allActivities.map((item) => item.faculty).filter((value): value is string => Boolean(value)))].sort()
 
   return (
-    <div className="app-shell theme-aurora">
+    <div className="app-shell theme-pulse">
       <aside className={`sidebar ${mobileMenuOpen ? 'sidebar-open' : ''}`}>
         <div className="brand-lockup">
           <div className="brand-mark">i.</div>

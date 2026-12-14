@@ -10,6 +10,7 @@ COPY pyproject.toml alembic.ini ./
 COPY itam ./itam
 COPY migrations ./migrations
 COPY scripts/start-paas.sh scripts/preflight_paas.py ./scripts/
+RUN sed -i 's/\r$//' ./scripts/start-paas.sh
 RUN useradd --create-home --uid 10001 itam
 USER 10001:10001
 EXPOSE 8000

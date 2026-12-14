@@ -1,4 +1,4 @@
-import { ArrowUpRight, Bookmark, Check, ChevronDown, Clock3, Filter, Search } from 'lucide-react'
+import { ArrowUpRight, Bookmark, CalendarDays, Check, ChevronDown, Clock3, Filter, MapPin, Search } from 'lucide-react'
 import { activityAudienceLabel, registrationLabel, nextSession } from '../../utils'
 import { shortDate, kindLabels, participationLabels } from '../../ui-formatters'
 import type { Activity } from '../../types'
@@ -163,7 +163,12 @@ function ActivityCard({
         <div className="activity-card-tags"><span className={`participation-tag participation-${activity.participation}`}>{participationLabels[activity.participation]}</span><span className="activity-audience-tag">{activityAudienceLabel(activity)}</span>{registrationStatus && <span className="status-tag">{registrationLabel(registrationStatus)}</span>}</div>
         <button className="activity-card-title" onClick={onOpen}>{activity.title}<ArrowUpRight size={17} /></button>
         <p>{activity.summary || activity.description}</p>
-        <div className="activity-card-meta"><span><Clock3 size={14} />{time}</span><span>{activity.spots_remaining === null ? 'Мест без лимита' : activity.spots_remaining !== undefined ? `${activity.spots_remaining} мест` : 'Уточнить места'}</span></div>
+        <div className="activity-card-meta">
+          <span><CalendarDays size={14} />{date.day} {date.month}</span>
+          <span><Clock3 size={14} />{time}</span>
+          <span><MapPin size={14} />{activity.online ? 'Онлайн' : activity.location || 'Место уточняется'}</span>
+          <span>{activity.spots_remaining === null ? 'Мест без лимита' : activity.spots_remaining !== undefined ? `${activity.spots_remaining} мест` : 'Уточнить места'}</span>
+        </div>
       </div>
     </article>
   )

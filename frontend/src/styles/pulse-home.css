@@ -1,0 +1,136 @@
+.theme-pulse .home-hero {
+  min-height: 277px;
+  border: 1px solid rgba(196, 178, 245, 0.22);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 86% 20%, rgba(119, 148, 199, 0.34), transparent 40%),
+    radial-gradient(ellipse at 22% 100%, rgba(196, 178, 245, 0.2), transparent 48%),
+    var(--pulse-gradient);
+}
+
+.theme-pulse .hero-copy {
+  width: 61%;
+  padding: 29px 32px 24px;
+}
+
+.theme-pulse .hero-label {
+  color: #e0d5ff;
+}
+
+.theme-pulse .hero-copy h2 {
+  max-width: 430px;
+  color: #fff;
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+.theme-pulse .hero-copy h2 em {
+  color: var(--pulse-lavender);
+}
+
+.theme-pulse .hero-copy > p,
+.theme-pulse .hero-index,
+.theme-pulse .hero-card-meta span {
+  color: #d0cbe0;
+}
+
+.theme-pulse .hero-card-meta svg {
+  color: var(--pulse-lavender);
+}
+
+.theme-pulse .hero-index span {
+  background: #9c8ac4;
+}
+
+.theme-pulse .button-dark,
+.theme-pulse .button-ink,
+.theme-pulse .button-lime {
+  color: #211b36;
+  background: var(--pulse-lavender);
+}
+
+.theme-pulse .button-dark:hover:not(:disabled),
+.theme-pulse .button-ink:hover:not(:disabled),
+.theme-pulse .button-lime:hover:not(:disabled) {
+  background: #d5c9fa;
+}
+
+.theme-pulse .hero-save,
+.theme-pulse .button-outline,
+.theme-pulse .button-quiet {
+  border-color: #65617d;
+  color: #eeeaf8;
+  background: rgba(15, 17, 32, 0.35);
+}
+
+.theme-pulse .hero-save-active,
+.theme-pulse .button-saved {
+  border-color: var(--pulse-lavender);
+  color: #f4efff;
+  background: rgba(196, 178, 245, 0.18);
+}
+
+.theme-pulse .hero-another {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 7px;
+  color: #d4c6ff;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-pulse .text-link {
+  color: #d4c6ff;
+}
+
+.theme-pulse .passport-strip > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  color: #d4c6ff;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-pulse .hero-another:hover,
+.theme-pulse .text-link:hover {
+  color: var(--pulse-warm);
+}
+
+.theme-pulse .hero-art-sun {
+  background: radial-gradient(circle at 35% 30%, #e0d4ff, #9e8bd0 52%, #FFBC8A);
+  box-shadow: 0 0 0 20px rgba(196, 178, 245, 0.1), 0 0 0 44px rgba(119, 148, 199, 0.08);
+}
+
+.theme-pulse .hero-art-orbit {
+  border-color: rgba(225, 215, 255, 0.32);
+}
+
+.theme-pulse .hero-art-card {
+  border-color: rgba(238, 231, 255, 0.3);
+  color: #f2edff;
+  background: rgba(32, 32, 55, 0.82);
+}
+
+.theme-pulse .art-card-two {
+  color: #241e39;
+  background: var(--pulse-lavender);
+}
+
+.theme-pulse .art-card-two svg,
+.theme-pulse .hero-art-star {
+  color: var(--pulse-warm);
+}
+
+.theme-pulse .hero-art-caption {
+  color: #f0eaff;
+}

@@ -5,7 +5,7 @@ services:
     image: postgres:17-alpine
     environment:
       POSTGRES_USER: itam
-      POSTGRES_PASSWORD: ${ITAM_DB_PASSWORD:?Copy .env.example to .env first}
+      POSTGRES_PASSWORD: ${ITAM_LOCAL_DB_PASSWORD:?Copy .env.example to .env first}
       POSTGRES_DB: itam
     volumes:
       - itam_bot_db_data:/var/lib/postgresql/data
@@ -25,7 +25,7 @@ services:
       target: runtime
     environment:
       ITAM_ENVIRONMENT: demo
-      ITAM_DATABASE_URL: postgresql+psycopg://itam:${ITAM_DB_PASSWORD}@db:5432/itam
+      ITAM_DATABASE_URL: postgresql+psycopg://itam:${ITAM_LOCAL_DB_PASSWORD}@db:5432/itam
     networks:
       - local_app
     depends_on:
@@ -44,7 +44,7 @@ services:
       target: runtime
     environment:
       ITAM_ENVIRONMENT: demo
-      ITAM_DATABASE_URL: postgresql+psycopg://itam:${ITAM_DB_PASSWORD}@db:5432/itam
+      ITAM_DATABASE_URL: postgresql+psycopg://itam:${ITAM_LOCAL_DB_PASSWORD}@db:5432/itam
     networks:
       - local_app
     depends_on:
@@ -64,7 +64,7 @@ services:
     env_file: .env
     environment:
       ITAM_ENVIRONMENT: demo
-      ITAM_DATABASE_URL: postgresql+psycopg://itam:${ITAM_DB_PASSWORD}@db:5432/itam
+      ITAM_DATABASE_URL: postgresql+psycopg://itam:${ITAM_LOCAL_DB_PASSWORD}@db:5432/itam
       ITAM_CORS_ORIGINS: ${ITAM_CORS_ORIGINS}
     command:
       - uvicorn

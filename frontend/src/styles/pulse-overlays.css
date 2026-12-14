@@ -1,0 +1,162 @@
+.theme-pulse .dialog-card {
+  border-color: #41415e;
+  color: var(--pulse-text);
+  background: #191a2d;
+}
+
+.theme-pulse .dialog-close {
+  border-color: #555473;
+  color: var(--pulse-text);
+  background: rgba(25, 26, 45, 0.92);
+}
+
+.theme-pulse .dialog-body h2,
+.theme-pulse .request-dialog h2,
+.theme-pulse .checkin-dialog h2,
+.theme-pulse .form-section-heading {
+  color: var(--pulse-text);
+}
+
+.theme-pulse .dialog-intro,
+.theme-pulse .field-label,
+.theme-pulse .dialog-meta-grid span,
+.theme-pulse .checkin-scan-link {
+  color: #c1bed3;
+}
+
+.theme-pulse .dialog-meta-grid,
+.theme-pulse .dialog-session-row {
+  border-color: #3c3d58;
+  color: #d9d7e8;
+  background: #24232F;
+}
+
+.theme-pulse .dialog-meta-grid small,
+.theme-pulse .dialog-meta-grid > div > svg,
+.theme-pulse .dialog-sessions > span,
+.theme-pulse .dialog-session-row svg {
+  color: var(--pulse-lavender);
+}
+
+.theme-pulse .text-field {
+  border-color: #42425e;
+  color: var(--pulse-text);
+  background: #24232F;
+}
+
+.theme-pulse .text-field:focus {
+  border-color: var(--pulse-lavender);
+}
+
+.theme-pulse .text-field::placeholder,
+.theme-pulse .checkin-hint {
+  color: #87859e;
+}
+
+.theme-pulse .registration-notice {
+  border-color: #5b4f7d;
+}
+
+.theme-pulse .registration-notice strong {
+  color: #eee7ff;
+}
+
+.theme-pulse .registration-notice small {
+  color: #c2b9db;
+}
+
+.theme-pulse .registration-notice button {
+  color: var(--pulse-lavender);
+}
+
+.theme-pulse .checkin-graphic {
+  background:
+    radial-gradient(ellipse at 50% 24%, rgba(196, 178, 245, 0.13), transparent 46%),
+    #24232F;
+}
+
+.theme-pulse .checkin-qr-placeholder {
+  border-color: rgba(196, 178, 245, 0.32);
+  background: #1b1b30;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.theme-pulse .checkin-qr-placeholder span,
+.theme-pulse .checkin-qr-placeholder i {
+  border-color: #BCA7FF;
+}
+
+.theme-pulse .checkin-qr-placeholder span:nth-child(2) {
+  background: #FFBC8A;
+}
+
+.theme-pulse .checkin-qr-placeholder span:nth-child(3) {
+  border-color: #FFBC8A;
+}
+
+.theme-pulse .checkin-qr-placeholder i {
+  background: #8d81b1;
+}
+
+.theme-pulse .checkin-qr-placeholder i:nth-of-type(2) {
+  background: #FFBC8A;
+}
+
+.theme-pulse .checkin-spark-one,
+.theme-pulse .checkin-spark-two,
+.theme-pulse .checkin-dialog h2 em {
+  color: var(--pulse-lavender);
+}
+
+.theme-pulse .toast-message {
+  border-color: #4a4968;
+  color: var(--pulse-text);
+  background: #292940;
+}
+
+.theme-pulse .toast-message svg {
+  color: var(--pulse-lavender);
+}
+
+.theme-pulse .mobile-nav {
+  border-color: rgba(196, 178, 245, 0.22);
+  background: rgba(22, 23, 42, 0.96);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.34);
+}
+
+.theme-pulse .mobile-nav button {
+  color: #a7a5bc;
+}
+
+.theme-pulse .mobile-nav button.mobile-nav-active {
+  color: #f2edff;
+  background: rgba(196, 178, 245, 0.17);
+}
+
+.theme-pulse .mobile-nav button.mobile-nav-active svg {
+  color: var(--pulse-lavender);
+}
+
+.boot-screen {
+  color: var(--pulse-muted);
+  background: var(--pulse-bg);
+}
+
+.boot-screen .brand-mark {
+  color: #211b36;
+  background: var(--pulse-lavender);
+}
+
+.boot-spinner {
+  border-color: #353550;
+  border-top-color: var(--pulse-lavender);
+}
+
+.error-title {
+  color: var(--pulse-text);
+}
+
+.error-copy {
+  color: var(--pulse-muted);
+}
+

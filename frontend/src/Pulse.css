@@ -1,0 +1,9 @@
+/* Сборщик темы Pulse. Порядок импортов сохраняет порядок каскада. */
+@import './styles/pulse-foundation.css';
+@import './styles/pulse-home.css';
+@import './styles/pulse-surfaces.css';
+@import './styles/pulse-sections.css';
+@import './styles/pulse-overlays.css';
+@import './styles/pulse-breakpoints.css';
+@import './styles/pulse-polish.css';
+@import './styles/pulse-polish-responsive.css';
