@@ -63,6 +63,11 @@ def seed(db: Session) -> None:
             activities[title] = existing
             continue
         start = now + timedelta(days=days, minutes=-15 if days == 0 else 0)
+        faculty = (
+            "ИКН"
+            if title == "Курс по продуктовому дизайну"
+            else ("ИНМ" if title == "CTF клуб ITAM" else None)
+        )
         activity = Activity(
             title=demo_title(title),
             summary=CHECKIN_DEMO_SUMMARY,
@@ -73,6 +78,8 @@ def seed(db: Session) -> None:
             capacity=1 if title == "Встреча Хакатон-клуба" else 20,
             location="Коворкинг ITAM (НИТУ МИСИС)",
             online=False,
+            university="НИТУ МИСИС" if faculty else None,
+            faculty=faculty,
             tags=[ActivityTag(tag=tag) for tag in tags],
         )
         activity.sessions = [
