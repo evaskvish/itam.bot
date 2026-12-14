@@ -49,3 +49,23 @@ Menu Button). Точный пункт меню зависит от способ�
 
 * Подробнее о frontend-разработке и дизайне: [frontend/README.md](./frontend/README.md).
 * Подробнее о backend-разработке и API:[itam-backend/README.md](./itam-backend/README.md)
+
+### Кнопка меню через Telegram Bot API
+
+После заполнения локального `.env` пересоздайте API и перезапустите nginx. Выполняйте команды в корне проекта в sh или zsh.
+
+```sh
+docker compose up -d --wait --force-recreate api
+docker compose restart web
+docker compose exec -T api python - < telegram_menu.py
+```
+
+Последняя команда только показывает имя бота и тип кнопки. Для изменения общей кнопки меню в личных чатах подставьте имя своего бота и публичный HTTPS-адрес фронтенда.
+
+```sh
+docker compose exec -T api python - @your_bot https://your-host.example < telegram_menu.py
+```
+
+Скрипт сверяет имя через getMe, проверяет наличие Telegram SDK на странице и считывает кнопку после записи. При смене временного адреса повторите настройку. Откройте личный чат с ботом и нажмите «Открыть ITAM». Проверьте свой профиль и запись на мероприятие. Режим браузерного демо не проверяет вход через Telegram.
+
+Кнопка в профиле бота (Main Mini App) настраивается отдельно через @BotFather с тем же URL. Подробнее в [документации Telegram](https://core.telegram.org/bots/webapps).
