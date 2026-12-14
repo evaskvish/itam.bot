@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400" fill="none">
+  <rect width="360" height="400" rx="20" fill="#0F1120"/>
+  <circle cx="180" cy="190" r="120" fill="#B4BEEB" opacity="0.08"/>
+
+  <!-- Floating shadow -->
+  <ellipse cx="180" cy="346" rx="54" ry="8" fill="#080912" opacity="0.7"/>
+
+  <!-- Cute capsule-cat / Tamagotchi bot body (one cohesive shape, zero clutter) -->
+  <!-- M-shaped ears at top -->
+  <path d="M180 96
+           L134 62
+           C114 82 104 128 104 186
+           C104 268 134 316 180 316
+           C226 316 256 268 256 186
+           C256 128 246 82 226 62
+           Z" fill="#2E2E52"/>
+  <!-- Soft outer lavender rim -->
+  <path d="M180 104
+           L138 74
+           C122 92 114 134 114 186
+           C114 258 140 304 180 304
+           C220 304 246 258 246 186
+           C246 134 238 92 222 74
+           Z" fill="#373663"/>
+
+  <!-- Little stubby flippers/arms -->
+  <ellipse cx="100" cy="228" rx="14" ry="22" transform="rotate(20 100 228)" fill="#C4B2F5"/>
+  <ellipse cx="260" cy="228" rx="14" ry="22" transform="rotate(-20 260 228)" fill="#C4B2F5"/>
+
+  <!-- Big rounded screen face -->
+  <rect x="124" y="122" width="112" height="92" rx="30" fill="#0F1120"/>
+
+  <!-- Meme "chaotic excited" >:3 face -->
+  <!-- Angled smug brows -->
+  <path d="M142 146 L160 154" stroke="#C4B2F5" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M218 146 L200 154" stroke="#C4B2F5" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Glowing eyes -->
+  <circle cx="152" cy="166" r="7.5" fill="#FBBF24"/>
+  <circle cx="208" cy="166" r="7.5" fill="#FBBF24"/>
+  <!-- :3 mouth -->
+  <path d="M169 182 Q174.5 189 180 182 Q185.5 189 191 182" stroke="#F7F4FF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Belly badge with "И" and "С" crescent -->
+  <rect x="148" y="234" width="64" height="44" rx="16" fill="#1B192E"/>
+  <path d="M164 248 V264 L178 248 V264" stroke="#B4BEEB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196 248 A7 7 0 1 0 203 259 A5.5 5.5 0 1 1 196 248 Z" fill="#C4B2F5"/>
+</svg>

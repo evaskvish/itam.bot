@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400" fill="none">
+  <rect width="360" height="400" rx="20" fill="#0F1120"/>
+  <circle cx="180" cy="185" r="126" fill="#C4B2F5" opacity="0.09"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="180" cy="356" rx="58" ry="9" fill="#080912" opacity="0.75"/>
+
+  <!-- Curled cat tail with crescent "С" -->
+  <path d="M214 282 C256 286 282 258 278 224 C274 202 258 196 250 206" stroke="#B4BEEB" stroke-width="14" stroke-linecap="round"/>
+  <path d="M248 190 A10 10 0 1 0 260 205 A7.8 7.8 0 1 1 248 190 Z" fill="#C4B2F5"/>
+
+  <!-- Cat legs (standing relaxed) -->
+  <path d="M148 288 C144 316 144 338 148 348 C154 354 170 354 172 346 L172 288 Z" fill="#1B192E"/>
+  <path d="M188 288 L188 346 C190 354 206 354 212 348 C216 338 216 316 212 288 Z" fill="#1B192E"/>
+  <!-- Cute rounded cat boots/paws -->
+  <ellipse cx="158" cy="348" rx="16" ry="8" fill="#F2F5FF"/>
+  <ellipse cx="202" cy="348" rx="16" ry="8" fill="#F2F5FF"/>
+
+  <!-- Cozy lavender hoodie over cat body (arms tucked in pocket) -->
+  <path d="M138 196 C120 210 112 240 124 258 C130 268 142 270 152 266" fill="#A996E6"/>
+  <path d="M222 196 C240 210 248 240 236 258 C230 268 218 270 208 266" fill="#A996E6"/>
+  <path d="M136 196 C148 184 212 184 224 196 L232 286 C230 296 210 300 180 300 C150 300 130 296 128 286 Z" fill="#C4B2F5"/>
+  <!-- Pocket -->
+  <rect x="150" y="246" width="60" height="32" rx="12" fill="#A996E6" opacity="0.7"/>
+  <!-- "И" emblem on chest -->
+  <path d="M172 214 V230 L188 214 V230" stroke="#1B192E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Hood collar -->
+  <path d="M144 192 C160 208 200 208 216 192 C202 182 158 182 144 192 Z" fill="#8B94CF"/>
+
+  <!-- Fluffy organic Cat Head with M-ears (NO screen — clean cute robot-cat face) -->
+  <path d="M180 86
+           C166 70 144 52 134 54
+           C124 68 122 92 124 110
+           C112 126 110 156 126 176
+           C140 194 162 200 180 200
+           C198 200 220 194 234 176
+           C250 156 248 126 236 110
+           C238 92 236 68 226 54
+           C216 52 194 70 180 86 Z" fill="#F2F5FF"/>
+  <path d="M138 66 C133 76 132 88 134 98 L156 84 Z" fill="#C4B2F5"/>
+  <path d="M222 66 C227 76 228 88 226 98 L204 84 Z" fill="#C4B2F5"/>
+
+  <!-- Subtle robo-seam lines on cheeks (shows it's a robot cat, not an anime catgirl) -->
+  <path d="M122 146 L136 146 M224 146 L238 146" stroke="#B4BEEB" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Expressive half-lidded golden eyes + ":3" -->
+  <ellipse cx="157" cy="142" rx="9" ry="8" fill="#FBBF24"/>
+  <circle cx="157" cy="142" r="4" fill="#1B192E"/>
+  <path d="M145 137 Q157 132 169 138" stroke="#1B192E" stroke-width="4" stroke-linecap="round"/>
+
+  <ellipse cx="203" cy="142" rx="9" ry="8" fill="#FBBF24"/>
+  <circle cx="203" cy="142" r="4" fill="#1B192E"/>
+  <path d="M191 138 Q203 132 215 137" stroke="#1B192E" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Nose & :3 -->
+  <polygon points="177,154 183,154 180,158" fill="#8B94CF"/>
+  <path d="M170 162 Q175 167 180 162 Q185 167 190 162" stroke="#1B192E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

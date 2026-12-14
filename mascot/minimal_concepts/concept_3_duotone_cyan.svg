@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400" fill="none">
+  <rect width="360" height="400" rx="20" fill="#0F1120"/>
+  <circle cx="180" cy="180" r="120" fill="#5EEAD4" opacity="0.06"/>
+
+  <!-- Shadow -->
+  <ellipse cx="180" cy="358" rx="54" ry="8" fill="#080912" opacity="0.7"/>
+
+  <!-- Ultra-clean duotone pants -->
+  <path d="M150 258 L146 344 H174 L180 288 L186 344 H214 L210 258 Z" fill="#1B192E"/>
+  <!-- Minimalist sneakers -->
+  <rect x="142" y="340" width="34" height="13" rx="6.5" fill="#F7F4FF"/>
+  <rect x="184" y="340" width="34" height="13" rx="6.5" fill="#F7F4FF"/>
+
+  <!-- Clean geometric lavender hoodie -->
+  <rect x="128" y="152" width="104" height="112" rx="34" fill="#C4B2F5"/>
+  <!-- Minimalist sleeves -->
+  <path d="M132 162 C110 174 106 206 116 226 C122 234 134 234 138 224" fill="#A996E6"/>
+  <path d="M228 162 C250 174 254 206 244 226 C238 234 226 234 222 224" fill="#A996E6"/>
+  <!-- Collar -->
+  <path d="M148 152 C160 166 200 166 212 152 Z" fill="#1B192E"/>
+
+  <!-- Minimalist "И" emblem in dark indigo -->
+  <path d="M172 192 V208 L188 192 V208" stroke="#1B192E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Geometric M-shaped head silhouette -->
+  <path d="M180 62
+           L146 36
+           C130 52 124 84 126 116
+           C128 136 144 148 180 148
+           C216 148 232 136 234 116
+           C236 84 230 52 214 36
+           Z" fill="#F7F4FF"/>
+
+  <!-- Clean visor/face area -->
+  <rect x="142" y="84" width="76" height="50" rx="25" fill="#0F1120"/>
+
+  <!-- Glowing mint-cyan indicator eyes + clean smile -->
+  <circle cx="163" cy="108" r="5.5" fill="#5EEAD4"/>
+  <circle cx="197" cy="108" r="5.5" fill="#5EEAD4"/>
+  <path d="M173 121 Q180 126 187 121" stroke="#5EEAD4" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- "С" crescent moon badge -->
+  <path d="M214 56 A9 9 0 1 0 223 69 A7 7 0 1 1 214 56 Z" fill="#5EEAD4"/>
+</svg>

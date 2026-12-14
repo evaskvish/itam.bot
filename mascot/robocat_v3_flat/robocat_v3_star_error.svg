@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400" fill="none">
+  <rect width="360" height="400" rx="20" fill="#0F1120"/>
+
+  <!-- Flat perky tail with unobstructed "С" crescent -->
+  <path d="M214 282 C264 286 296 258 292 222 C290 208 282 200 278 206" stroke="#7A81B9" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Flat legs & white paws -->
+  <path d="M150 286 L146 344 C146 352 172 352 174 344 L174 286 Z" fill="#2E2E52"/>
+  <path d="M186 286 L186 344 C188 352 214 352 214 344 L210 286 Z" fill="#2E2E52"/>
+  <ellipse cx="160" cy="348" rx="15" ry="8" fill="#F7F4FF"/>
+  <ellipse cx="200" cy="348" rx="15" ry="8" fill="#F7F4FF"/>
+
+  <!-- Paws on head in comical shock (Error State) -->
+  <path d="M138 212 C110 202 104 170 116 146" stroke="#2E2E52" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="116" cy="146" r="10" fill="#F7F4FF"/>
+  <path d="M222 212 C250 202 256 170 244 146" stroke="#2E2E52" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="244" cy="146" r="10" fill="#F7F4FF"/>
+
+  <!-- Flat torso -->
+  <path d="M140 198 C134 226 130 278 144 294 C156 306 204 306 216 294 C230 278 226 226 220 198 C206 186 154 186 140 198 Z" fill="#2E2E52"/>
+  <ellipse cx="180" cy="248" rx="30" ry="34" fill="#F7F4FF"/>
+  <path d="M172 240 V256 L188 240 V256" stroke="#1B192E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M144 196 C160 208 200 208 216 196 C204 186 156 186 144 196 Z" fill="#C4B2F5"/>
+
+  <!-- Head with CONNECTED M-shaped ears -->
+  <path d="M180 84
+           C166 68 144 50 134 52
+           C124 66 122 92 124 110
+           C112 126 110 156 126 176
+           C140 194 162 200 180 200
+           C198 200 220 194 234 176
+           C250 156 248 126 236 110
+           C238 92 236 66 226 52
+           C216 50 194 68 180 84 Z" fill="#2E2E52"/>
+  <path d="M134 52 C128 62 126 74 126 84 L152 70 Z" fill="#F7F4FF"/>
+  <path d="M226 52 C232 62 234 74 234 84 L208 70 Z" fill="#F7F4FF"/>
+
+  <!-- 4-pointed star on forehead -->
+  <path d="M187 90 A10 10 0 1 0 187 108 A8.2 8.2 0 1 1 187 90 Z" fill="#FBBF24"/>
+
+  <!-- Flat visor screen -->
+  <path d="M132 132 C132 114 228 114 228 132 C230 164 212 182 180 182 C148 182 130 164 132 132 Z" fill="#0F1120"/>
+
+  <!-- X_X Shocked eyes + wavy mouth -->
+  <path d="M148 140 L162 154 M162 140 L148 154" stroke="#FBBF24" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M198 140 L212 154 M212 140 L198 154" stroke="#FBBF24" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M168 166 Q174 161 180 166 Q186 171 192 166" stroke="#F7F4FF" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Minimal flat spark bolt -->
+  <path d="M256 82 L268 74 L262 88 L274 84 L258 98 L264 86 Z" fill="#FBBF24"/>
+</svg>

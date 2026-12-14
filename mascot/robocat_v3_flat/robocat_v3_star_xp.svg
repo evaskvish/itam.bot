@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400" fill="none">
+  <rect width="360" height="400" rx="20" fill="#0F1120"/>
+
+  <!-- Flat sparkles around (+10 XP) -->
+  <path d="M84 96 L87 104 L95 107 L87 110 L84 118 L81 110 L73 107 L81 104 Z" fill="#FBBF24"/>
+  <path d="M276 88 L279 95 L286 98 L279 101 L276 108 L273 101 L266 98 L273 95 Z" fill="#C4B2F5"/>
+
+  <!-- Flat perky tail with unobstructed "С" crescent -->
+  <path d="M214 282 C264 286 296 258 292 222 C290 208 282 200 278 206" stroke="#7A81B9" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Jumping legs -->
+  <path d="M150 276 L138 328 C136 336 160 340 164 332 L172 278 Z" fill="#2E2E52"/>
+  <path d="M188 278 L198 332 C202 340 226 336 222 328 L210 276 Z" fill="#2E2E52"/>
+  <ellipse cx="148" cy="334" rx="14" ry="8" transform="rotate(-14 148 334)" fill="#F7F4FF"/>
+  <ellipse cx="212" cy="334" rx="14" ry="8" transform="rotate(14 212 334)" fill="#F7F4FF"/>
+
+  <!-- Excited raised arms -->
+  <path d="M138 202 C110 192 98 166 104 148" stroke="#2E2E52" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="104" cy="148" r="10" fill="#F7F4FF"/>
+  <path d="M222 202 C250 192 262 166 256 148" stroke="#2E2E52" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="256" cy="148" r="10" fill="#F7F4FF"/>
+
+  <!-- Flat torso (lifted for jump) -->
+  <path d="M140 188 C134 216 130 268 144 284 C156 296 204 296 216 284 C230 268 226 216 220 188 C206 176 154 176 140 188 Z" fill="#2E2E52"/>
+  <ellipse cx="180" cy="238" rx="30" ry="34" fill="#F7F4FF"/>
+  <path d="M172 230 V246 L188 230 V246" stroke="#1B192E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M144 186 C160 198 200 198 216 186 C204 176 156 176 144 186 Z" fill="#C4B2F5"/>
+
+  <!-- Head with CONNECTED M-shaped ears -->
+  <path d="M180 74
+           C166 58 144 40 134 42
+           C124 56 122 82 124 100
+           C112 116 110 146 126 166
+           C140 184 162 190 180 190
+           C198 190 220 184 234 166
+           C250 146 248 116 236 100
+           C238 82 236 56 226 42
+           C216 40 194 58 180 74 Z" fill="#2E2E52"/>
+  <path d="M134 42 C128 52 126 64 126 74 L152 60 Z" fill="#F7F4FF"/>
+  <path d="M226 42 C232 52 234 64 234 74 L208 60 Z" fill="#F7F4FF"/>
+
+  <!-- 4-pointed star on forehead -->
+  <path d="M187 80 A10 10 0 1 0 187 98 A8.2 8.2 0 1 1 187 80 Z" fill="#FBBF24"/>
+
+  <!-- Flat visor screen -->
+  <path d="M132 122 C132 104 228 104 228 122 C230 154 212 172 180 172 C148 172 130 154 132 122 Z" fill="#0F1120"/>
+
+  <!-- Star eyes ★ ◡ ★ + happy open mouth -->
+  <path d="M156 126 L159 133 L167 134 L161 139 L162 147 L156 143 L150 147 L151 139 L145 134 L153 133 Z" fill="#FBBF24"/>
+  <path d="M204 126 L207 133 L215 134 L209 139 L210 147 L204 143 L198 147 L199 139 L193 134 L201 133 Z" fill="#FBBF24"/>
+  <path d="M172 153 Q180 153 188 153 C188 161 172 161 172 153 Z" fill="#F7F4FF"/>
+</svg>
