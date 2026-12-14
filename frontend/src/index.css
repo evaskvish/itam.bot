@@ -12,12 +12,12 @@
   font-weight: 400;
   color-scheme: var(--tg-color-scheme, dark);
   --ink: #f4f2fb;
-  --muted: #b5b1c2;
-  --paper: #111117;
-  --panel: #24232f;
-  --line: #3b3a45;
-  --lime: #bca7ff;
-  --purple: #bca7ff;
+  --muted: #b7b6cc;
+  --paper: #11111f;
+  --panel: #24243c;
+  --line: #3b3a56;
+  --lime: #c2adf5;
+  --purple: #c2adf5;
   --mono: var(--font-sans);
   --heading: var(--font-sans);
 }
@@ -64,7 +64,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid #bca7ff;
+  outline: 2px solid #c2adf5;
   outline-offset: 3px;
 }
 
@@ -75,7 +75,7 @@ button:disabled {
 
 ::selection {
   color: var(--ink);
-  background: #bca7ff;
+  background: #c2adf5;
 }
 
 #root {

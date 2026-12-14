@@ -32,11 +32,10 @@
 }
 
 .toast-message .toast-mascot {
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
-  border-radius: 50%;
-  background: #c4b2f533;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  object-fit: contain;
 }
 
 .brand-lockup {

@@ -1,16 +1,16 @@
 /* Визуальная система Pulse из презентации «ITAM.BOT Дизайн Космос». */
 :root {
   color-scheme: var(--pulse-color-scheme, dark);
-  --pulse-bg: #111117;
-  --pulse-surface: #24232F;
-  --pulse-surface-raised: #302F3A;
-  --pulse-line: #3B3A45;
+  --pulse-bg: #11111F;
+  --pulse-surface: #24243C;
+  --pulse-surface-raised: #302F49;
+  --pulse-line: #3B3A56;
   --pulse-text: #f4f2fb;
-  --pulse-muted: #a7a5bc;
-  --pulse-lavender: #BCA7FF;
-  --pulse-warm: #FFBC8A;
-  --pulse-button-text: #211b36;
-  --pulse-gradient: linear-gradient(118deg, #393447 0%, #302E3A 54%, #313035 100%);
+  --pulse-muted: #B7B6CC;
+  --pulse-lavender: #C2ADF5;
+  --pulse-warm: #FFD36B;
+  --pulse-button-text: #1B1930;
+  --pulse-gradient: linear-gradient(118deg, #37344E 0%, #302F49 54%, #302F40 100%);
 }
 
 html,

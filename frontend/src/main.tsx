@@ -3,6 +3,7 @@ import { Component, StrictMode, type ErrorInfo, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import { Mascot } from './components/Mascot'
 
 class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
   state = { hasError: false }
@@ -19,7 +20,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: bo
     if (this.state.hasError) {
       return (
         <main className="boot-screen error-screen" role="alert">
-          <div className="error-mascot"><img src="/mascot.svg" alt="" /></div>
+          <div className="error-mascot"><Mascot variant="error" /></div>
           <p className="error-title">Что-то пошло не так</p>
           <p className="error-copy">Перезагрузи Mini App. Твои данные на сервере не изменятся.</p>
           <button className="button button-dark" onClick={() => window.location.reload()}>Перезагрузить</button>

@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, CalendarDays, CheckCircle2, ChevronDown, ChevronRight, Compass, GraduationCap, Home, Menu, Send, Sparkles, TicketCheck, X } from 'lucide-react'
 import { HomePage, CatalogPage, PlansPage, CommunityPage, ProfilePage, OrganizerPage } from './components/pages'
 import { ActivityDialog, CheckinDialog, MemberDialog } from './components/dialogs'
+import { Mascot } from './components/Mascot'
 import { useAppController } from './hooks/useAppController'
 import type { Page } from './app-types'
 import './App.css'
@@ -49,7 +50,7 @@ function App() {
     return (
       <div className="boot-screen error-screen">
         <div className="brand-mark">i.</div>
-        <div className="error-illustration"><img src="/mascot.svg" alt="" /></div>
+        <div className="error-illustration"><Mascot variant="error" /></div>
         <p className="error-title">Не получилось войти</p>
         <p className="error-copy">{connectionError}</p>
         {canRetryLogin && <button className="button button-dark" onClick={retryLogin}>
@@ -184,6 +185,14 @@ function App() {
               onFaculty={setFacultyFilter}
               onOpen={openActivity}
               onTogglePlan={togglePlan}
+              onClearFilters={() => {
+                setSearchInput('')
+                setKindFilter('all')
+                setParticipationFilter('all')
+                setPlannedOnly(false)
+                setUniversityFilter('')
+                setFacultyFilter('')
+              }}
             />
           )}
           {page === 'plans' && (
@@ -215,6 +224,12 @@ function App() {
               onMemberInterest={setMemberInterest}
               onMemberUniversity={setMemberUniversity}
               onMemberFaculty={setMemberFaculty}
+              onClearMemberFilters={() => {
+                setMemberSearch('')
+                setMemberInterest('')
+                setMemberUniversity('')
+                setMemberFaculty('')
+              }}
               onMemberOpen={loadMember}
               requests={mentorRequests}
               onCancelRequest={cancelMyMentorRequest}
@@ -343,7 +358,7 @@ function App() {
         />
       )}
 
-      {toast && <div className="toast-message" role="status">{toastMascot && <img className="toast-mascot" src="/mascot.svg" alt="" />}<CheckCircle2 size={17} />{toast}</div>}
+      {toast && <div className="toast-message" role="status">{toastMascot && <Mascot variant="check-in-success" className="toast-mascot" />}<CheckCircle2 size={17} />{toast}</div>}
     </div>
   )
 }

@@ -3,6 +3,7 @@ import { mentorRequestLabel, russianPlural } from '../../utils'
 import { formatDate } from '../../ui-formatters'
 import type { Mentor, MentorRequest, Member, ServiceCard } from '../../types'
 import type { DirectoryTab, Page } from '../../app-types'
+import { EmptyState } from '../EmptyState'
 
 export function CommunityPage({
   tab,
@@ -20,6 +21,7 @@ export function CommunityPage({
   onMemberInterest,
   onMemberUniversity,
   onMemberFaculty,
+  onClearMemberFilters,
   onMemberOpen,
   requests,
   onCancelRequest,
@@ -39,6 +41,7 @@ export function CommunityPage({
   onMemberInterest: (value: string) => void
   onMemberUniversity: (value: string) => void
   onMemberFaculty: (value: string) => void
+  onClearMemberFilters: () => void
   onMemberOpen: (memberId: number) => void
   requests: MentorRequest[]
   onCancelRequest: (requestId: number) => void
@@ -107,7 +110,7 @@ export function CommunityPage({
             <input aria-label="Фильтр по вузу" placeholder="Вуз" value={memberUniversity} onChange={(event) => onMemberUniversity(event.target.value)} />
             <input aria-label="Фильтр по факультету" placeholder="Факультет" value={memberFaculty} onChange={(event) => onMemberFaculty(event.target.value)} />
           </div>
-          {members.length ? <div className="people-grid">{members.map((member, index) => <article className="person-card" key={member.id}><div className={`person-avatar person-avatar-${index % 4}`}>{member.photo_url ? <img src={member.photo_url} alt="" /> : member.first_name.slice(0, 1)}</div><div><h3>{member.first_name}</h3><span>{[member.faculty, member.university].filter(Boolean).join(' · ') || 'Участник ITAM'}</span><p>{member.bio || 'Открыт к новым знакомствам и идеям.'}</p></div><button className="icon-button" aria-label={`Профиль участника ${member.first_name}`} onClick={() => onMemberOpen(member.id)}><ArrowUpRight size={17} /></button></article>)}</div> : <div className="empty-state"><img className="empty-mascot" src="/mascot.svg" alt="" /><div className="empty-state-icon"><Users size={23} /></div><h3>Пока открытых профилей нет</h3><p>Попробуй изменить фильтры или загляни позже.</p></div>}
+          {members.length ? <div className="people-grid">{members.map((member, index) => <article className="person-card" key={member.id}><div className={`person-avatar person-avatar-${index % 4}`}>{member.photo_url ? <img src={member.photo_url} alt="" /> : member.first_name.slice(0, 1)}</div><div><h3>{member.first_name}</h3><span>{[member.faculty, member.university].filter(Boolean).join(' · ') || 'Участник ITAM'}</span><p>{member.bio || 'Открыт к новым знакомствам и идеям.'}</p></div><button className="icon-button" aria-label={`Профиль участника ${member.first_name}`} onClick={() => onMemberOpen(member.id)}><ArrowUpRight size={17} /></button></article>)}</div> : <EmptyState title="Пока открытых профилей нет" description="Сбрось фильтры или загляни позже — новые участники появятся здесь." actionLabel="Сбросить фильтры" onAction={onClearMemberFilters} />}
           <p className="privacy-note"><span>i</span> Здесь видны только участники, которые включили публичный профиль. Контакты и Telegram username не показываются.</p>
         </div>
       )}

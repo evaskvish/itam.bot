@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Bookmark, CalendarDays, Check, ChevronRight, Clock3, Compass, Flame, GraduationCap, MapPin, Search, Sparkles, Users } from 'lucide-react'
 import { russianPlural, nextSession } from '../../utils'
 import { formatDate, shortDate, kindLabels, todayLabel } from '../../ui-formatters'
+import { Mascot } from '../Mascot'
 import type { Profile, AttendancePassport, Activity, Recommendation } from '../../types'
 import type { Intent, Page, DirectoryTab } from '../../app-types'
 
@@ -138,7 +139,7 @@ export function HomePage({
           <div className="hero-art-star"><Sparkles size={27} /></div>
         </div>
       </div>
-      <div className={`mascot-bubble mascot-${intent}`} role="status"><img src="/mascot.svg" alt="" /><div><p>{mascotMessage || ({
+      <div className={`mascot-bubble mascot-${intent}`} role="status"><Mascot variant={intent} className="mascot-art" /><div><p>{mascotMessage || ({
         beginner: 'Любопытство — отличный первый шаг.',
         team: 'Ищем людей, с которыми идеи становятся проектами.',
         social: 'Сегодня хороший день для новых знакомств.',

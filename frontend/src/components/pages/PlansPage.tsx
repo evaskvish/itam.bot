@@ -1,8 +1,9 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight, CalendarDays, Sparkles } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Sparkles } from 'lucide-react'
 import { registrationLabel, nextSession } from '../../utils'
 import { shortDate, kindLabels, participationLabels } from '../../ui-formatters'
 import type { Activity } from '../../types'
 import type { Page } from '../../app-types'
+import { EmptyState } from '../EmptyState'
 
 export function PlansPage({
   activities,
@@ -46,13 +47,12 @@ export function PlansPage({
           })}
         </div>
       ) : (
-        <div className="empty-state">
-          <img className="empty-mascot" src="/mascot.svg" alt="" />
-          <div className="empty-state-icon"><CalendarDays size={23} /></div>
-          <h3>Пока план пустой</h3>
-          <p>Сохраняй понравившиеся активности — они появятся здесь.</p>
-          <button className="button button-dark" onClick={() => onNavigate('catalog')}>Найти активность <ArrowRight size={15} /></button>
-        </div>
+        <EmptyState
+          title="Пока ничего не запланировано"
+          description="Найди интересную активность в каталоге и добавь её в планы."
+          actionLabel="Открыть каталог"
+          onAction={() => onNavigate('catalog')}
+        />
       )}
       <section className="plans-tip"><div className="plans-tip-icon"><Sparkles size={18} /></div><div><strong>План — это только намерение</strong><span>Чтобы занять место на курсе, не забудь отдельно записаться.</span></div><ArrowDownRight size={18} /></section>
     </div>

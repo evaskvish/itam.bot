@@ -1,6 +1,7 @@
 import { ArrowUpRight, Bookmark, CalendarDays, Check, ChevronDown, Clock3, Filter, MapPin, Search } from 'lucide-react'
 import { activityAudienceLabel, registrationLabel, nextSession } from '../../utils'
 import { shortDate, kindLabels, participationLabels } from '../../ui-formatters'
+import { EmptyState } from '../EmptyState'
 import type { Activity } from '../../types'
 import type { KindFilter, ParticipationFilter } from '../../app-types'
 
@@ -24,6 +25,7 @@ export function CatalogPage({
   onFaculty,
   onOpen,
   onTogglePlan,
+  onClearFilters,
 }: {
   activities: Activity[]
   searchInput: string
@@ -44,6 +46,7 @@ export function CatalogPage({
   onFaculty: (value: string) => void
   onOpen: (activity: Activity) => void
   onTogglePlan: (activity: Activity) => void
+  onClearFilters: () => void
 }) {
   const kinds: { id: KindFilter; label: string }[] = [
     { id: 'all', label: 'Всё' },
@@ -119,12 +122,12 @@ export function CatalogPage({
           ))}
         </div>
       ) : (
-        <div className="empty-state">
-          <img className="empty-mascot" src="/mascot.svg" alt="" />
-          <div className="empty-state-icon"><Search size={23} /></div>
-          <h3>Пока ничего не нашлось</h3>
-          <p>Попробуй изменить запрос или фильтры.</p>
-        </div>
+        <EmptyState
+          title="Ничего не найдено"
+          description="Попробуй изменить запрос или сбросить фильтры."
+          actionLabel="Сбросить фильтры"
+          onAction={onClearFilters}
+        />
       )}
     </div>
   )

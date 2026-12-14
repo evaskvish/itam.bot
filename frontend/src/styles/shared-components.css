@@ -46,18 +46,17 @@
 }
 
 .mascot-bubble > img {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
-  border-radius: 50%;
-  background: #c4b2f533;
+  display: block;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  object-fit: contain;
 }
 
-.mascot-team > img { filter: hue-rotate(15deg); }
-.mascot-social > img { filter: hue-rotate(-18deg); }
-.mascot-grow > img { filter: hue-rotate(35deg); }
-.mascot-explore > img { filter: hue-rotate(70deg); }
+.mascot-team .mascot-art { transform: rotate(4deg); }
+.mascot-social .mascot-art { transform: translateY(2px); }
+.mascot-grow .mascot-art { transform: translateY(-2px); }
+.mascot-explore .mascot-art { transform: rotate(-4deg); }
 
 .mascot-bubble p,
 .mascot-bubble small {
@@ -378,10 +377,11 @@
 }
 
 .empty-mascot {
-  width: 54px;
-  height: 54px;
-  margin: 0 auto 8px;
-  border-radius: 50%;
+  display: block;
+  width: 88px;
+  height: 80px;
+  margin: 0 auto;
+  object-fit: contain;
 }
 
 .app-shell {
