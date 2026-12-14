@@ -1,0 +1,15 @@
+**
+!frontend/package*.json
+!frontend/index.html
+!frontend/tsconfig*.json
+!frontend/vite.config.ts
+!frontend/src/**
+!frontend/public/**
+!itam-backend/requirements.lock
+!itam-backend/alembic.ini
+!itam-backend/migrations/**
+!itam-backend/itam/**
+!render_app.py
+!render-start.sh
+**/__pycache__
+**/.env*
