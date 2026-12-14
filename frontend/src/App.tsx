@@ -6,6 +6,8 @@ import { useAppController } from './hooks/useAppController'
 import type { Page } from './app-types'
 import './App.css'
 import './Pulse.css'
+import './styles/mobile-community-dialog-fixes.css'
+import './styles/home-discovery.css'
 
 const navigation: { id: Page; label: string; icon: typeof Home }[] = [
   { id: 'home', label: 'Главная', icon: Home },
@@ -29,6 +31,7 @@ function App() {
     selectedActivity, setSelectedActivity, registrationAnswers,
     recommendationReaction, heroIndex, activityEditId, isOrganizer, setIsOrganizer, organizerRequests, organizerActivityList,
     organizerRegistrations, organizerToken, allActivities, planIds, filteredActivities, filteredMembers,
+    hiddenActivityIds, hiddenActivityCount, showHiddenActivities, setShowHiddenActivities, toggleActivityHidden,
     upcoming, chooseIntent, togglePlan, submitRegistration, removeRegistration, openRandomActivity,
     saveProfile, loadMember, saveRegistrationAnswers, handleReaction, cancelMyMentorRequest,
     decideOrganizerRequest, manageOrganizerRegistrations, decideOrganizerRegistration, generateCheckinToken,
@@ -157,6 +160,7 @@ function App() {
               onTogglePlan={togglePlan}
               onRandom={openRandomActivity}
               onReaction={handleReaction}
+              onHide={toggleActivityHidden}
               reaction={recommendationReaction}
               heroIndex={heroIndex}
               mascotMessage={mascotMessage}
@@ -176,6 +180,9 @@ function App() {
               universities={universities}
               faculties={faculties}
               planIds={planIds}
+              hiddenActivityIds={hiddenActivityIds}
+              hiddenOnly={showHiddenActivities}
+              hiddenCount={hiddenActivityCount}
               registrations={previewRegistrations}
               onSearch={setSearchInput}
               onKind={setKindFilter}
@@ -185,6 +192,8 @@ function App() {
               onFaculty={setFacultyFilter}
               onOpen={openActivity}
               onTogglePlan={togglePlan}
+              onToggleHidden={toggleActivityHidden}
+              onHiddenOnly={setShowHiddenActivities}
               onClearFilters={() => {
                 setSearchInput('')
                 setKindFilter('all')

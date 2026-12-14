@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Bookmark, CalendarDays, Check, ChevronRight, Clock3, Compass, Flame, GraduationCap, MapPin, Search, Sparkles, Users } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Bookmark, CalendarDays, Check, ChevronRight, Clock3, Compass, Eye, Flame, GraduationCap, Heart, MapPin, Search, Sparkles, Users } from 'lucide-react'
 import { russianPlural, nextSession } from '../../utils'
 import { formatDate, shortDate, kindLabels, todayLabel } from '../../ui-formatters'
 import { Mascot } from '../Mascot'
+import { CosmicSprite } from '../CosmicSprite'
 import type { Profile, AttendancePassport, Activity, Recommendation } from '../../types'
 import type { Intent, Page, DirectoryTab } from '../../app-types'
 
@@ -14,6 +15,7 @@ export function HomePage({
   recommendation,
   intent,
   onReaction,
+  onHide,
   reaction,
   heroIndex,
   mascotMessage,
@@ -38,7 +40,8 @@ export function HomePage({
   onOpen: (activity: Activity) => void
   onTogglePlan: (activity: Activity) => void
   onRandom: () => void
-  onReaction: (value: 'like' | 'dislike') => void
+  onReaction: (activity: Activity, value: 'like') => void
+  onHide: (activity: Activity) => void
   reaction: 'like' | 'dislike' | null
   heroIndex: number
   mascotMessage: string
@@ -114,29 +117,24 @@ export function HomePage({
             <span><MapPin size={15} />{featured?.location || 'Место уточняется'}</span>
           </div>
           <div className="hero-actions">
-            <button className="button button-ink" disabled={!featured} onClick={() => featured && onOpen(featured)}>
-              Посмотреть <ArrowRight size={16} />
-            </button>
-            <button className={`button hero-save ${featured && planIds.has(featured.id) ? 'hero-save-active' : ''}`} disabled={!featured} onClick={() => featured && onTogglePlan(featured)}>
-              {featured && planIds.has(featured.id) ? <Check size={15} /> : <Bookmark size={15} />}
-              {featured && planIds.has(featured.id) ? 'В планах' : 'В планы'}
-            </button>
-            <button className="hero-another" onClick={onRandom}>Другой вариант <ArrowUpRight size={14} /></button>
+            <div className="hero-primary-actions">
+              <button className="button button-ink" disabled={!featured} onClick={() => featured && onOpen(featured)}>
+                Посмотреть <ArrowRight size={16} />
+              </button>
+              <button className={`button hero-save ${featured && planIds.has(featured.id) ? 'hero-save-active' : ''}`} disabled={!featured} onClick={() => featured && onTogglePlan(featured)}>
+                {featured && planIds.has(featured.id) ? <Check size={15} /> : <Bookmark size={15} />}
+                {featured && planIds.has(featured.id) ? 'В планах' : 'В планы'}
+              </button>
+            </div>
+            <div className="hero-secondary-actions">
+              <button className="hero-another" onClick={onRandom}>Другой вариант <ArrowUpRight size={14} /></button>
+              {featured && <button className="hero-feedback-control hero-feedback-like" aria-label="Нравится" title="Нравится" aria-pressed={reaction === 'like'} onClick={() => onReaction(featured, 'like')}><Heart size={19} fill={reaction === 'like' ? 'currentColor' : 'none'} /></button>}
+            </div>
           </div>
-          <div className="hero-feedback">
-            <button aria-pressed={reaction === 'like'} onClick={() => onReaction('like')}>Нравится</button>
-            <button aria-pressed={reaction === 'dislike'} onClick={() => onReaction('dislike')}>Не подходит</button>
-          </div>
-          <div className="hero-index">{String(heroIndex).padStart(2, '0')} <span /> 03</div>
+          {featured && <button className="hero-feedback-control hero-feedback-hide" aria-label="Скрыть из лент" title="Скрыть из лент" onClick={() => onHide(featured)}><Eye size={19} /></button>}
         </div>
         <div className="hero-art" aria-hidden="true">
-          <div className="hero-art-sun" />
-          <div className="hero-art-orbit hero-art-orbit-one" />
-          <div className="hero-art-orbit hero-art-orbit-two" />
-          <div className="hero-art-card art-card-one"><span>ITAM / 01</span><Sparkles size={16} /></div>
-          <div className="hero-art-card art-card-two"><Flame size={19} /><span>GO!</span></div>
-          <div className="hero-art-caption">START<br />SOMETHING<br /><b>NEW.</b></div>
-          <div className="hero-art-star"><Sparkles size={27} /></div>
+          <CosmicSprite name={heroIndex % 2 === 0 ? 'cosmic-planet' : 'cosmic-atom'} className="hero-art-celestial" />
         </div>
       </div>
       <div className={`mascot-bubble mascot-${intent}`} role="status"><Mascot variant={intent} className="mascot-art" /><div><p>{mascotMessage || ({

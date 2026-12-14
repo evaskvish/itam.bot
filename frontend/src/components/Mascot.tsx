@@ -1,20 +1,17 @@
 import type { Intent } from '../app-types'
-import onboardingCat from '../assets/mascot-onboarding.svg'
-import checkinSuccess from '../assets/check-in-success.svg'
-import emptyState from '../assets/empty-state.svg'
-import errorState from '../assets/error-state.svg'
+import mascotSprite from '../assets/mascot-sprite.svg'
 
 export type MascotVariant = Intent | 'check-in-success' | 'empty' | 'error'
 
-const artwork: Record<MascotVariant, string> = {
-  beginner: onboardingCat,
-  team: onboardingCat,
-  social: onboardingCat,
-  grow: onboardingCat,
-  explore: onboardingCat,
-  'check-in-success': checkinSuccess,
-  empty: emptyState,
-  error: errorState,
+const spriteSymbol: Record<MascotVariant, string> = {
+  beginner: 'mascot-beginner',
+  team: 'mascot-team',
+  social: 'mascot-social',
+  grow: 'mascot-grow',
+  explore: 'mascot-explore',
+  'check-in-success': 'mascot-success',
+  empty: 'mascot-empty',
+  error: 'mascot-error',
 }
 
 export function Mascot({
@@ -24,5 +21,14 @@ export function Mascot({
   variant: MascotVariant
   className?: string
 }) {
-  return <img className={className} src={artwork[variant]} alt="" aria-hidden="true" />
+  const isHomeMood = ['beginner', 'team', 'social', 'grow', 'explore'].includes(variant)
+  const viewBox = isHomeMood
+    ? '0 0 1024 1024'
+    : '0 0 102 102'
+
+  return (
+    <svg className={className} viewBox={viewBox} aria-hidden="true" focusable="false">
+      <use href={`${mascotSprite}#${spriteSymbol[variant]}`} />
+    </svg>
+  )
 }

@@ -41,6 +41,22 @@
   background: #9c8ac4;
 }
 
+.theme-pulse .hero-index {
+  display: none;
+}
+
+.theme-pulse .hero-feedback button {
+  border-color: rgba(224, 214, 255, 0.3);
+  color: #eee9fb;
+  background: rgba(21, 19, 39, 0.22);
+}
+
+.theme-pulse .hero-feedback button[aria-pressed='true'] {
+  border-color: #9a84d2;
+  color: #fff;
+  background: #55447f;
+}
+
 .theme-pulse .button-dark,
 .theme-pulse .button-ink,
 .theme-pulse .button-lime {

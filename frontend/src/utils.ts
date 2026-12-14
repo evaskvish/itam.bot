@@ -1,5 +1,23 @@
 import type { Activity, ActivitySession, MentorRequest } from './types'
 
+export function filterActivitiesByVisibility<T extends { id: number }>(
+  activities: T[],
+  hiddenActivityIds: number[],
+  showHidden: boolean,
+) {
+  const hiddenIds = new Set(hiddenActivityIds)
+  return activities.filter((activity) => hiddenIds.has(activity.id) === showHidden)
+}
+
+export function parseHiddenActivityIds(value: string | null) {
+  if (value === null) return []
+  const parsed: unknown = JSON.parse(value)
+  if (!Array.isArray(parsed) || !parsed.every((id) => Number.isSafeInteger(id) && id > 0)) {
+    throw new Error('Invalid hidden activity list')
+  }
+  return [...new Set(parsed as number[])]
+}
+
 export function nextSession(
   activity: Pick<Activity, 'sessions'>,
   now = Date.now(),

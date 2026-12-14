@@ -39,7 +39,7 @@ import {
 import type { OrganizerActivityInput } from '../api'
 import { demoActivities, demoMembers, demoMentors, demoServices } from '../demo-data'
 import type { Activity, Attendance, AttendancePassport, Member, Mentor, MentorRequest, Profile, Recommendation, Registration, ScheduleItem, ServiceCard } from '../types'
-import { nextSession } from '../utils'
+import { filterActivitiesByVisibility, nextSession, parseHiddenActivityIds } from '../utils'
 import type { Connection, DirectoryTab, Intent, KindFilter, Page, ParticipationFilter, ProfileChanges } from '../app-types'
 
 const previewProfile: Profile = {
@@ -76,6 +76,17 @@ function getErrorMessage(error: unknown) {
     return error.message || 'Не удалось выполнить запрос.'
   }
   return error instanceof Error ? error.message : 'Что-то пошло не так.'
+}
+
+function loadHiddenActivityIds(owner: string) {
+  try {
+    return parseHiddenActivityIds(
+      window.localStorage.getItem(`itam:hidden-activity-ids:v1:${owner}`),
+    )
+  } catch (error) {
+    console.error('Unable to load hidden activities', error)
+    return []
+  }
 }
 
 export function useAppController() {
@@ -150,6 +161,10 @@ export function useAppController() {
   const [myActivityLoaded, setMyActivityLoaded] = useState(false)
   const [registrationAnswers, setRegistrationAnswers] = useState<Record<number, Record<string, string>>>({})
   const [recommendationReaction, setRecommendationReaction] = useState<'like' | 'dislike' | null>(null)
+  const [hiddenActivityIds, setHiddenActivityIds] = useState<number[]>(() =>
+    profile ? loadHiddenActivityIds(`profile-${profile.id}`) : [],
+  )
+  const [showHiddenActivities, setShowHiddenActivities] = useState(false)
   const [heroIndex, setHeroIndex] = useState(1)
   const [activityEditId, setActivityEditId] = useState<number | null>(null)
   const [isOrganizer, setIsOrganizer] = useState<boolean | null>(null)
@@ -182,12 +197,16 @@ export function useAppController() {
     }[nextIntent])
     if (connection === 'preview') {
       const previewByIntent: Record<Intent, number> = { beginner: 1, team: 2, social: 4, grow: 5, explore: 0 }
-      setRecommendation({
-        activity: demoActivities[previewByIntent[nextIntent]],
+      const preferredActivity = demoActivities[previewByIntent[nextIntent]]
+      const activity = hiddenActivityIds.includes(preferredActivity.id)
+        ? demoActivities.find((item) => !hiddenActivityIds.includes(item.id))
+        : preferredActivity
+      setRecommendation(activity ? {
+        activity,
         score: 5,
         reasons: ['Подойдёт для выбранного настроения'],
         cold_start: true,
-      })
+      } : null)
     }
   }
 
@@ -201,6 +220,8 @@ export function useAppController() {
       toastTimer.current = null
     }, 3400)
   }, [])
+
+  const hiddenStorageOwner = profile ? `profile-${profile.id}` : connection === 'preview' ? 'preview' : null
 
   useEffect(() => () => {
     if (toastTimer.current !== null) window.clearTimeout(toastTimer.current)
@@ -218,6 +239,7 @@ export function useAppController() {
         getRegistrations(token),
       ])
     setProfile(me)
+    setHiddenActivityIds(loadHiddenActivityIds(`profile-${me.id}`))
     setActivities(catalog.items)
     setPlans(myPlans.items.map((item) => item.activity))
     setServices(servicePage.items)
@@ -259,7 +281,9 @@ export function useAppController() {
     let active = true
     getRecommendations(accessToken, intent)
       .then((response) => {
-        if (active) setRecommendation(response.items[0] ?? null)
+        if (active) {
+          setRecommendation(response.items.find((item) => !hiddenActivityIds.includes(item.activity.id)) ?? null)
+        }
       })
       .catch((error: unknown) => {
         if (active) showToast(getErrorMessage(error))
@@ -267,7 +291,7 @@ export function useAppController() {
     return () => {
       active = false
     }
-  }, [accessToken, connection, intent, showToast])
+  }, [accessToken, connection, hiddenActivityIds, intent, showToast])
 
   useEffect(() => {
     if (connection !== 'telegram' || !accessToken || directoryTab !== 'people') return
@@ -356,7 +380,7 @@ export function useAppController() {
 
   const filteredActivities = useMemo(() => {
     const needle = search.toLocaleLowerCase('ru')
-    return allActivities.filter((activity) => {
+    return filterActivitiesByVisibility(allActivities, hiddenActivityIds, showHiddenActivities).filter((activity) => {
       if (kindFilter !== 'all' && activity.kind !== kindFilter) return false
       if (participationFilter !== 'all' && activity.participation !== participationFilter)
         return false
@@ -369,7 +393,7 @@ export function useAppController() {
         .toLocaleLowerCase('ru')
         .includes(needle)
     })
-  }, [allActivities, facultyFilter, kindFilter, participationFilter, plannedOnly, planIds, search, universityFilter])
+  }, [allActivities, facultyFilter, hiddenActivityIds, kindFilter, participationFilter, plannedOnly, planIds, search, showHiddenActivities, universityFilter])
 
   const filteredMembers = useMemo(() => {
     const source = connection === 'preview' ? demoMembers : members
@@ -382,13 +406,13 @@ export function useAppController() {
   }, [connection, memberFaculty, memberSearch, memberUniversity, members])
 
   const upcoming = useMemo(
-    () => allActivities
+    () => filterActivitiesByVisibility(allActivities, hiddenActivityIds, false)
       .filter((activity) => nextSession(activity))
       .sort((left, right) =>
         new Date(nextSession(left)?.starts_at ?? 0).getTime() -
         new Date(nextSession(right)?.starts_at ?? 0).getTime(),
       ),
-    [allActivities],
+    [allActivities, hiddenActivityIds],
   )
 
   useEffect(() => {
@@ -413,8 +437,22 @@ export function useAppController() {
   useEffect(() => {
     const hasModal = Boolean(selectedActivity || selectedMember || checkinOpen || mentorTarget !== undefined)
     if (!hasModal) return
+    const root = document.documentElement
+    const body = document.body
+    const previousRootOverflow = root.style.overflow
+    const previousBodyOverflow = body.style.overflow
+    const previousBodyPaddingRight = body.style.paddingRight
+    const scrollbarWidth = window.innerWidth - root.clientWidth
+    root.style.overflow = 'hidden'
+    body.style.overflow = 'hidden'
+    if (scrollbarWidth > 0) body.style.paddingRight = `${scrollbarWidth}px`
     const dialog = document.querySelector<HTMLElement>('[role="dialog"]')
-    if (!dialog) return
+    if (!dialog) {
+      root.style.overflow = previousRootOverflow
+      body.style.overflow = previousBodyOverflow
+      body.style.paddingRight = previousBodyPaddingRight
+      return
+    }
     const activeDialog = dialog
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const focusable = () => [...activeDialog.querySelectorAll<HTMLElement>(
@@ -440,6 +478,9 @@ export function useAppController() {
     document.addEventListener('keydown', trapFocus)
     return () => {
       document.removeEventListener('keydown', trapFocus)
+      root.style.overflow = previousRootOverflow
+      body.style.overflow = previousBodyOverflow
+      body.style.paddingRight = previousBodyPaddingRight
       previousFocus?.focus()
     }
   }, [checkinOpen, mentorTarget, selectedActivity, selectedMember])
@@ -617,18 +658,33 @@ export function useAppController() {
   }
 
   async function openRandomActivity() {
+    const visibleActivities = allActivities.filter((activity) => !hiddenActivityIds.includes(activity.id))
     if (connection === 'preview') {
+      if (!visibleActivities.length) {
+        showToast('В ленте пока нет доступных активностей.')
+        return
+      }
       setHeroIndex((value) => (value % 3) + 1)
-      openActivity(demoActivities[Math.floor(Math.random() * demoActivities.length)])
+      openActivity(visibleActivities[Math.floor(Math.random() * visibleActivities.length)])
       return
     }
     if (!accessToken) return
     try {
       const result = await getRecommendations(accessToken, intent, true)
-      if (result) {
-        setRecommendation(result)
+      const visibleRecommendation = result && !hiddenActivityIds.includes(result.activity.id)
+        ? result
+        : null
+      const fallbackActivity = visibleRecommendation?.activity
+        ?? visibleActivities[Math.floor(Math.random() * visibleActivities.length)]
+      if (fallbackActivity) {
+        setRecommendation(visibleRecommendation ?? {
+          activity: fallbackActivity,
+          score: 0,
+          reasons: [],
+          cold_start: true,
+        })
         setHeroIndex((value) => (value % 3) + 1)
-        openActivity(result.activity)
+        openActivity(fallbackActivity)
       } else {
         showToast('Пока нет подходящих активностей')
       }
@@ -680,22 +736,49 @@ export function useAppController() {
     }
   }
 
-  async function handleReaction(value: 'like' | 'dislike') {
-    const activity = recommendation?.activity
-    if (!activity) return
+  function toggleActivityHidden(activity: Activity) {
+    if (!hiddenStorageOwner) {
+      showToast('Список скрытых активностей пока недоступен.')
+      return
+    }
+    const hiding = !hiddenActivityIds.includes(activity.id)
+    const nextIds = hiding
+      ? [...hiddenActivityIds, activity.id]
+      : hiddenActivityIds.filter((id) => id !== activity.id)
+    try {
+      window.localStorage.setItem(
+        `itam:hidden-activity-ids:v1:${hiddenStorageOwner}`,
+        JSON.stringify(nextIds),
+      )
+    } catch (error) {
+      console.error('Unable to save hidden activities', error)
+      showToast('Не удалось сохранить список скрытых активностей.')
+      return
+    }
+    setHiddenActivityIds(nextIds)
+    if (hiding && recommendation?.activity.id === activity.id) {
+      setRecommendation(null)
+      setRecommendationReaction(null)
+    }
+    showToast(hiding ? 'Активность скрыта из лент' : 'Активность возвращена в ленты')
+  }
+
+  async function handleReaction(activity: Activity, value: 'like') {
+    const isCurrentRecommendation = recommendation?.activity.id === activity.id
+    const currentReaction = isCurrentRecommendation ? recommendationReaction : null
     if (connection === 'preview') {
-      setRecommendationReaction(value)
+      if (isCurrentRecommendation) setRecommendationReaction(value)
       showToast('Оценка сохранена · предпросмотр')
       return
     }
     if (!accessToken) return
     try {
-      if (recommendationReaction === value) {
+      if (currentReaction === value) {
         await removeReaction(accessToken, activity.id)
-        setRecommendationReaction(null)
+        if (isCurrentRecommendation) setRecommendationReaction(null)
       } else {
         await reactToActivity(accessToken, activity.id, value)
-        setRecommendationReaction(value)
+        if (isCurrentRecommendation) setRecommendationReaction(value)
       }
       if (window.Telegram?.WebApp?.isVersionAtLeast?.('6.1')) {
         window.Telegram.WebApp.HapticFeedback?.selectionChanged()
@@ -895,9 +978,13 @@ export function useAppController() {
     setConnection('loading')
     setRefreshVersion((value) => value + 1)
   }
+  const visibleRecommendation = recommendation && !hiddenActivityIds.includes(recommendation.activity.id)
+    ? recommendation
+    : null
   return {
     connection, setConnection, connectionError, canRetryLogin, retryLogin,
-    page, setPage, intent, activities, plans, services, mentors, members, profile, passport, recommendation,
+    page, setPage, intent, activities, plans, services, mentors, members, profile, passport,
+    recommendation: visibleRecommendation,
     previewRegistrations, directoryTab, setDirectoryTab, selectedActivity, setSelectedActivity,
     kindFilter, setKindFilter, participationFilter, setParticipationFilter,
     plannedOnly, setPlannedOnly, universityFilter, setUniversityFilter, facultyFilter, setFacultyFilter,
@@ -909,8 +996,10 @@ export function useAppController() {
     profileSaving, registrations, schedule, attendance, mentorRequests, myActivityLoaded, registrationAnswers,
     recommendationReaction, heroIndex, activityEditId, isOrganizer, setIsOrganizer, organizerRequests, organizerActivityList,
     organizerRegistrations, organizerToken, allActivities, planIds, filteredActivities, filteredMembers, upcoming,
+    hiddenActivityIds: new Set(hiddenActivityIds), hiddenActivityCount: hiddenActivityIds.length,
+    showHiddenActivities, setShowHiddenActivities,
     chooseIntent, togglePlan, submitRegistration, removeRegistration, openRandomActivity, saveProfile, loadMember,
-    saveRegistrationAnswers, handleReaction, cancelMyMentorRequest, decideOrganizerRequest,
+    saveRegistrationAnswers, handleReaction, toggleActivityHidden, cancelMyMentorRequest, decideOrganizerRequest,
     manageOrganizerRegistrations, decideOrganizerRegistration, generateCheckinToken, createOrganizerSession,
     submitMentorRequest, submitCheckin, openActivity, openActivityById, handleLogout,
     createOrganizerActivity, updateOrganizerActivity,

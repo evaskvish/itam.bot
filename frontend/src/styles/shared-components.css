@@ -45,7 +45,7 @@
   background: var(--panel);
 }
 
-.mascot-bubble > img {
+.mascot-bubble > :is(img, svg) {
   display: block;
   width: 54px;
   height: 54px;
@@ -368,8 +368,8 @@
   margin: 16px 0;
 }
 
-.error-mascot img,
-.error-illustration img {
+.error-mascot :is(img, svg),
+.error-illustration :is(img, svg) {
   display: block;
   width: 72px;
   height: 72px;

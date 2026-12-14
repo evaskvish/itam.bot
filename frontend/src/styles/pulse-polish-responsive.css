@@ -13,6 +13,31 @@
 }
 
 @media (max-width: 600px) {
+  .theme-pulse .passport-strip {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .theme-pulse .passport-strip-copy {
+    grid-column: 1 / -1;
+  }
+
+  .theme-pulse .passport-strip-stats {
+    grid-column: 1;
+    grid-row: 2;
+    gap: 8px;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .theme-pulse .passport-strip > button {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
   .theme-pulse .page-content { padding-right: 18px; padding-left: 18px; }
   .theme-pulse .welcome-line { gap: 12px; }
   .theme-pulse .welcome-line h1,
@@ -27,7 +52,7 @@
   .theme-pulse .intent-switcher { gap: 8px; margin-top: 14px; }
   .theme-pulse .intent-switcher button { min-height: 38px; padding: 0 12px; font-size: 12px; }
 
-  .theme-pulse .home-hero { min-height: 350px; border-radius: 18px; }
+  .theme-pulse .home-hero { min-height: 0; height: auto; border-radius: 18px; }
   .theme-pulse .hero-copy { padding: 22px 18px 20px; }
   .theme-pulse .hero-copy h2 { max-width: 76%; margin-top: 14px; font-size: clamp(24px, 7vw, 29px); line-height: 1.14; }
   .theme-pulse .hero-copy > p { max-width: 78%; font-size: 14px; line-height: 1.5; }
@@ -38,6 +63,7 @@
   .theme-pulse .hero-another { min-height: 38px; font-size: 12px; }
   .theme-pulse .hero-feedback { gap: 8px; margin-top: 10px; }
   .theme-pulse .hero-feedback button { min-height: 36px; padding: 0 11px; font-size: 12px; }
+  .theme-pulse .hero-index { display: none; }
   .theme-pulse .hero-art { opacity: 0.42; }
 
   .theme-pulse .section-heading h2 { font-size: 19px; line-height: 1.3; }

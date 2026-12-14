@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, Award, CalendarDays, Check, CheckCircle2, Flame, LockKeyhole, LogOut, Medal, Sparkles, TicketCheck, Trophy, Users } from 'lucide-react'
 import { mentorRequestLabel, registrationLabel, russianPlural } from '../../utils'
 import { formatDate } from '../../ui-formatters'
+import { CosmicSprite } from '../CosmicSprite'
 import type { Profile, AttendancePassport, Activity, Registration, ScheduleItem, Attendance, MentorRequest } from '../../types'
 import type { Connection, ProfileChanges } from '../../app-types'
 
@@ -86,7 +87,7 @@ export function ProfilePage({
         </section>
       )}
       <div className="passport-grid">
-        <article className="passport-card passport-xp"><span className="passport-label"><Flame size={16} /> XP УЧАСТИЯ</span><strong>{passport?.xp ?? 0}<small>xp</small></strong><span>За реальные чекины на событиях</span><div className="xp-decoration passport-3d-accent"><Sparkles size={35} /></div></article>
+        <article className="passport-card passport-xp"><span className="passport-label"><Flame size={16} /> XP УЧАСТИЯ</span><strong>{passport?.xp ?? 0}<small>xp</small></strong><span>За реальные чекины на событиях</span><div className="xp-decoration passport-3d-accent"><CosmicSprite name="cosmic-star" className="passport-cosmic-star" /></div></article>
         <article className="passport-card passport-visits"><span className="passport-label"><CheckCircle2 size={16} /> ПОСЕЩЕНИЯ</span><strong>{passport?.attendance_count ?? 0}</strong><span>Встреч, на которых ты был</span><div className="visit-stamps">{Array.from({ length: Math.min(passport?.attendance_count ?? 0, 6) }).map((_, index) => <span key={index}><Check size={11} /></span>)}</div></article>
         <article className="passport-card passport-plans"><span className="passport-label"><CalendarDays size={16} /> В ПЛАНАХ</span><strong>{planCount}</strong><span>Историй, которые ещё впереди</span><div className="plans-decoration passport-3d-accent"><CalendarDays size={31} /></div></article>
       </div>

@@ -128,13 +128,13 @@
   margin: 20px auto;
 }
 
-.error-screen .error-illustration img {
+.error-screen .error-illustration :is(img, svg) {
   width: 104px;
   height: 98px;
   object-fit: contain;
 }
 
-.error-mascot img {
+.error-mascot :is(img, svg) {
   width: 104px;
   height: 98px;
   object-fit: contain;
@@ -170,7 +170,7 @@
     height: 74px;
   }
 
-  .theme-pulse .mascot-bubble > img {
+  .theme-pulse .mascot-bubble > :is(img, svg) {
     width: 46px;
     height: 46px;
     flex-basis: 46px;

@@ -1,0 +1,42 @@
+.theme-pulse .community-tab-active::after {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .theme-pulse .community-page > .page-heading-row {
+    gap: 12px;
+  }
+
+  .theme-pulse .community-page > .page-heading-row > div {
+    min-width: 0;
+  }
+
+  .theme-pulse .community-back {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .theme-pulse .community-tabs {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .theme-pulse .modal-backdrop {
+    overflow: hidden;
+    padding: 16px;
+  }
+
+  .theme-pulse .dialog-card {
+    max-height: calc(100dvh - 32px);
+  }
+}
+
+@media (max-width: 600px) {
+  .theme-pulse .modal-backdrop {
+    padding: 0;
+  }
+
+  .theme-pulse .dialog-card {
+    max-height: 94dvh;
+  }
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ActivitySession } from './types'
-import { activityAudienceLabel, mentorRequestLabel, nextSession, registrationLabel, russianPlural } from './utils'
+import { activityAudienceLabel, filterActivitiesByVisibility, mentorRequestLabel, nextSession, parseHiddenActivityIds, registrationLabel, russianPlural } from './utils'
 
 function session(id: number, startsAt: string, endsAt: string): ActivitySession {
   return {
@@ -25,6 +25,21 @@ describe('nextSession', () => {
     }
 
     expect(nextSession(activity, now)?.id).toBe(2)
+  })
+
+  describe('hidden activities', () => {
+    const activities = [{ id: 1, title: 'Activity 1' }, { id: 2, title: 'Activity 2' }]
+
+    it('shows only hidden or visible activities based on the selected view', () => {
+      expect(filterActivitiesByVisibility(activities, [2], false).map(({ id }) => id)).toEqual([1])
+      expect(filterActivitiesByVisibility(activities, [2], true).map(({ id }) => id)).toEqual([2])
+    })
+
+    it('validates and deduplicates persisted IDs', () => {
+      expect(parseHiddenActivityIds('[2,2,4]')).toEqual([2, 4])
+      expect(parseHiddenActivityIds(null)).toEqual([])
+      expect(() => parseHiddenActivityIds('{"id":2}')).toThrow('Invalid hidden activity list')
+    })
   })
 
   it('keeps a session that is currently in progress and returns undefined when all ended', () => {

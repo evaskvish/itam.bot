@@ -1,7 +1,8 @@
-import { ArrowUpRight, Bookmark, CalendarDays, Check, ChevronDown, Clock3, Filter, MapPin, Search } from 'lucide-react'
+import { ArrowUpRight, Bookmark, CalendarDays, Check, Clock3, Eye, EyeOff, MapPin, Search } from 'lucide-react'
 import { activityAudienceLabel, registrationLabel, nextSession } from '../../utils'
 import { shortDate, kindLabels, participationLabels } from '../../ui-formatters'
 import { EmptyState } from '../EmptyState'
+import { FilterDropdown } from '../FilterDropdown'
 import type { Activity } from '../../types'
 import type { KindFilter, ParticipationFilter } from '../../app-types'
 
@@ -16,6 +17,9 @@ export function CatalogPage({
   universities,
   faculties,
   planIds,
+  hiddenActivityIds,
+  hiddenOnly,
+  hiddenCount,
   registrations,
   onSearch,
   onKind,
@@ -25,6 +29,8 @@ export function CatalogPage({
   onFaculty,
   onOpen,
   onTogglePlan,
+  onToggleHidden,
+  onHiddenOnly,
   onClearFilters,
 }: {
   activities: Activity[]
@@ -37,6 +43,9 @@ export function CatalogPage({
   universities: string[]
   faculties: string[]
   planIds: Set<number>
+  hiddenActivityIds: Set<number>
+  hiddenOnly: boolean
+  hiddenCount: number
   registrations: Record<number, string>
   onSearch: (value: string) => void
   onKind: (value: KindFilter) => void
@@ -46,6 +55,8 @@ export function CatalogPage({
   onFaculty: (value: string) => void
   onOpen: (activity: Activity) => void
   onTogglePlan: (activity: Activity) => void
+  onToggleHidden: (activity: Activity) => void
+  onHiddenOnly: (value: boolean) => void
   onClearFilters: () => void
 }) {
   const kinds: { id: KindFilter; label: string }[] = [
@@ -59,7 +70,7 @@ export function CatalogPage({
     <div className="catalog-page">
       <div className="page-heading-row">
         <div><div className="eyebrow"><span className="eyebrow-dot" /> ОТКРЫВАЙ СВОЁ</div><h1>Найди свой движ<span className="heading-period">.</span></h1><p>Курсы, люди и события, которые могут стать началом чего-то большого.</p></div>
-        <div className="catalog-count"><strong>{activities.length.toString().padStart(2, '0')}</strong><span>активностей<br />под рукой</span></div>
+        <div className="catalog-count"><strong>{activities.length.toString().padStart(2, '0')}</strong><span>{hiddenOnly ? <>скрытых активностей<br />в списке</> : plannedOnly ? <>активностей<br />в планах</> : <>активностей<br />под рукой</>}</span></div>
       </div>
       <div className="catalog-toolbar">
         <label className="search-box">
@@ -67,44 +78,44 @@ export function CatalogPage({
           <input value={searchInput} onChange={(event) => onSearch(event.target.value)} placeholder="Поиск по названию или теме" />
           <kbd>{navigator.platform.includes('Mac') ? '⌘ K' : 'Ctrl K'}</kbd>
         </label>
-        <button className={`filter-toggle ${plannedOnly ? 'filter-toggle-active' : ''}`} onClick={() => onPlannedOnly(!plannedOnly)}>
-          <Filter size={16} /> Мои планы {plannedOnly && <span className="filter-on-dot" />}
+      </div>
+      <div className="catalog-view-tabs" role="tablist" aria-label="Вид каталога">
+        <button role="tab" aria-selected={!hiddenOnly && !plannedOnly} className={!hiddenOnly && !plannedOnly ? 'catalog-view-tab-active' : ''} onClick={() => { onHiddenOnly(false); onPlannedOnly(false) }}>Активности</button>
+        <button role="tab" aria-selected={hiddenOnly} className={hiddenOnly ? 'catalog-view-tab-active' : ''} onClick={() => { onHiddenOnly(true); onPlannedOnly(false) }}>
+          Скрытое <span>{hiddenCount}</span>
+        </button>
+        <button
+          role="tab"
+          aria-selected={!hiddenOnly && plannedOnly}
+          className={!hiddenOnly && plannedOnly ? 'catalog-view-tab-active' : ''}
+          title="Показать только активности, добавленные в планы"
+          onClick={() => { onHiddenOnly(false); onPlannedOnly(true) }}
+        >
+          В планах
         </button>
       </div>
       <div className="filter-row">
         <div className="filter-pills" role="group" aria-label="Тип активности">
           {kinds.map(({ id, label }) => <button key={id} className={`filter-pill ${kindFilter === id ? 'filter-pill-active' : ''}`} onClick={() => onKind(id)}>{label}</button>)}
         </div>
-        <label className="select-wrap">
-          <span>Участие</span>
-          <select value={participationFilter} onChange={(event) => onParticipation(event.target.value as ParticipationFilter)}>
-            <option value="all">Любой формат</option>
-            <option value="open">Без регистрации</option>
-            <option value="one_click">В один клик</option>
-            <option value="application">По заявке</option>
-          </select>
-          <ChevronDown size={14} />
-        </label>
-        <label className="select-wrap">
-          <span>Вуз</span>
-          <select value={universityFilter} onChange={(event) => onUniversity(event.target.value)}>
-            <option value="">Любой вуз</option>
-            {universities.map((university) => <option key={university} value={university}>{university}</option>)}
-          </select>
-          <ChevronDown size={14} />
-        </label>
-        <label className="select-wrap">
-          <span>Факультет</span>
-          <select value={facultyFilter} onChange={(event) => onFaculty(event.target.value)}>
-            <option value="">Любой факультет</option>
-            {faculties.map((faculty) => <option key={faculty} value={faculty}>{faculty}</option>)}
-          </select>
-          <ChevronDown size={14} />
-        </label>
+        <FilterDropdown label="Участие" value={participationFilter} onChange={(value) => onParticipation(value as ParticipationFilter)} options={[
+          { value: 'all', label: 'Любой формат' },
+          { value: 'open', label: 'Без регистрации' },
+          { value: 'one_click', label: 'В один клик' },
+          { value: 'application', label: 'По заявке' },
+        ]} />
+        <FilterDropdown label="Вуз" value={universityFilter} onChange={onUniversity} options={[
+          { value: '', label: 'Любой вуз' },
+          ...universities.map((university) => ({ value: university, label: university })),
+        ]} />
+        <FilterDropdown label="Факультет" value={facultyFilter} onChange={onFaculty} options={[
+          { value: '', label: 'Любой факультет' },
+          ...faculties.map((faculty) => ({ value: faculty, label: faculty })),
+        ]} />
       </div>
 
       <div className="catalog-results-heading">
-        <span>{searchInput ? 'Результаты поиска' : kindFilter === 'all' ? 'Все активности' : ({ event: 'Мероприятия', course: 'Курсы', club: 'Клубы' } satisfies Record<Activity['kind'], string>)[kindFilter]}</span>
+        <span>{hiddenOnly ? 'Скрытые активности' : plannedOnly ? 'Активности в планах' : searchInput ? 'Результаты поиска' : kindFilter === 'all' ? 'Все активности' : ({ event: 'Мероприятия', course: 'Курсы', club: 'Клубы' } satisfies Record<Activity['kind'], string>)[kindFilter]}</span>
         <span>{activities.length} найдено</span>
       </div>
       {activities.length ? (
@@ -115,18 +126,20 @@ export function CatalogPage({
               activity={activity}
               index={index}
               planned={planIds.has(activity.id)}
+              hidden={hiddenActivityIds.has(activity.id)}
               registrationStatus={registrations[activity.id] ?? activity.registration_status}
               onOpen={() => onOpen(activity)}
               onTogglePlan={() => onTogglePlan(activity)}
+              onToggleHidden={() => onToggleHidden(activity)}
             />
           ))}
         </div>
       ) : (
         <EmptyState
-          title="Ничего не найдено"
-          description="Попробуй изменить запрос или сбросить фильтры."
-          actionLabel="Сбросить фильтры"
-          onAction={onClearFilters}
+          title={hiddenOnly && hiddenCount === 0 ? 'Скрытых активностей нет' : 'Ничего не найдено'}
+          description={hiddenOnly && hiddenCount === 0 ? 'Активности, которые ты скроешь, появятся здесь.' : 'Попробуй изменить запрос или сбросить фильтры.'}
+          actionLabel={hiddenOnly && hiddenCount === 0 ? 'Вернуться в каталог' : 'Сбросить фильтры'}
+          onAction={hiddenOnly && hiddenCount === 0 ? () => onHiddenOnly(false) : onClearFilters}
         />
       )}
     </div>
@@ -137,16 +150,20 @@ function ActivityCard({
   activity,
   index,
   planned,
+  hidden,
   registrationStatus,
   onOpen,
   onTogglePlan,
+  onToggleHidden,
 }: {
   activity: Activity
   index: number
   planned: boolean
+  hidden: boolean
   registrationStatus?: string | null
   onOpen: () => void
   onTogglePlan: () => void
+  onToggleHidden: () => void
 }) {
   const startsAt = nextSession(activity)?.starts_at
   const date = shortDate(startsAt)
@@ -157,7 +174,13 @@ function ActivityCard({
   return (
     <article className="activity-card">
       <div className={artClass}>
-        <span className="activity-art-top"><span>{kindLabels[activity.kind].toUpperCase()}</span><button className={`save-button ${planned ? 'save-button-active' : ''}`} aria-label={planned ? 'Убрать из планов' : 'Добавить в планы'} onClick={(event) => { event.stopPropagation(); onTogglePlan() }}>{planned ? <Check size={16} /> : <Bookmark size={16} />}</button></span>
+        <span className="activity-art-top">
+          <span>{kindLabels[activity.kind].toUpperCase()}</span>
+          <span className="activity-card-actions">
+            <button className={`save-button ${planned ? 'save-button-active' : ''}`} aria-label={planned ? 'Убрать из планов' : 'Добавить в планы'} title={planned ? 'Убрать из планов' : 'Добавить в планы'} onClick={(event) => { event.stopPropagation(); onTogglePlan() }}>{planned ? <Check size={16} /> : <Bookmark size={16} />}</button>
+            <button className={`save-button ${hidden ? 'save-button-active' : ''}`} aria-label={hidden ? 'Вернуть в ленты' : 'Скрыть из лент'} title={hidden ? 'Вернуть в ленты' : 'Скрыть из лент'} aria-pressed={hidden} onClick={(event) => { event.stopPropagation(); onToggleHidden() }}>{hidden ? <EyeOff size={16} /> : <Eye size={16} />}</button>
+          </span>
+        </span>
         <span className="activity-art-shape" />
         <span className="activity-art-title">{activity.title}</span>
         <span className="activity-art-footer"><span>{date.day} {date.month}</span><span>{activity.online ? 'ONLINE' : activity.location || 'ITAM'}</span></span>

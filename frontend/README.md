@@ -25,8 +25,9 @@ By default, Vite proxies `/api/v1` to `http://localhost:8001`. Set
 `VITE_API_BASE_URL` to the deployed API base ending in `/api/v1` when building
 against a remote backend. See `.env.example`.
 
-Outside Telegram, the app opens in a clearly labelled preview. Preview actions are
-in-memory only. Inside Telegram, the frontend sends the original
+Outside Telegram, the app opens in a clearly labelled preview. Most preview actions
+are in-memory only; the hidden-activity list is stored in this browser per profile
+and is not synchronized with the backend. Inside Telegram, the frontend sends the original
 `Telegram.WebApp.initData` to `POST /api/v1/auth/telegram` and keeps the bearer token
 in memory only. It never authenticates from `initDataUnsafe`.
 
