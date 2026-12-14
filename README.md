@@ -7,20 +7,21 @@
 Мы не придумывали функции с нуля, а переосмыслили UX действующего `ITAM.BOT` на основе опроса студентов (`n = 33`, подробнее — в [docs/pm_analytics_and_management.md](./docs/pm_analytics_and_management.md)):
 - **Единый главный экран** вместо разнесённых вкладок: ближайшие планы, быстрый вход в каталог, подбор по намерению («Что хочется?») и сервисы ITAM в одном окне.
 - **Каталог с поиском и фильтром по факультету/типу:** помогает студентам любого института МИСИС сразу увидеть доступные активности.
-- **Прозрачная запись и чекин:** явные статусы заявок (`confirmed`, `pending`, `rejected`, `cancelled`), чекин через QR на смартфоне или ручной ввод кода на ПК и Паспорт участия с начислением `+10 XP`.
+- **Прозрачная запись и чекин:** явные статусы заявок (`confirmed`, `pending`, `rejected`, `cancelled`), чекин через QR на смартфоне или ручной ввод кода на ПК и Паспорт участия с начислением `+10 XP` и коллекционными стикерами.
 - **Единый доступ к сервисам ITAM:** клубы (`https://itatmisis.ru`), Telegram-канал (`https://t.me/itatmisis`), портал/база знаний (`https://info.itatmisis.ru`), менторы `ITAM.Alumni` и поиск участников.
+- **Кабинет организатора:** создание активностей/сессий, модерация заявок и выпуск чекин-токенов прямо в интерфейсе (`OrganizerPage`).
 
 ## Рабочее демо и бот
 
-- **Telegram-бот с Mini App:** *(ссылка будет добавлена после финального деплоя — см. issue #14, #15)*
-- **Публичное HTTPS-демо:** *(URL будет добавлен после финального деплоя — см. issue #15)*
+- **Telegram-бот с Mini App:** [@ITAMtestMISISBOT](https://t.me/ITAMtestMISISBOT)
+- **Публичное HTTPS-демо:** [https://itam-misis-demo.onrender.com](https://itam-misis-demo.onrender.com)
 - **Локальный preview без Telegram:** при открытии фронтенда напрямую в браузере включается режим предпросмотра на подготовленных данных ([frontend/src/demo-data.ts](./frontend/src/demo-data.ts)).
 
 ## Основные компоненты и архитектура
 
-- **`frontend/`** — клиент Telegram Mini App (`React` + `TypeScript` + `Vite`, дизайн-система `Aurora`, интеграция `Telegram WebApp SDK`, контракты в [frontend/src/api.ts](./frontend/src/api.ts) и [frontend/src/types.ts](./frontend/src/types.ts)).
+- **`frontend/`** — клиент Telegram Mini App (`React` + `TypeScript` + `Vite`, дизайн-система `Aurora`, интеграция `Telegram WebApp SDK`, экраны `HomePage`, `CatalogPage`, `PlansPage`, `CommunityPage`, `ProfilePage`, `OrganizerPage`, маскот `Mascot.tsx`, контракты в [frontend/src/api.ts](./frontend/src/api.ts) и [frontend/src/types.ts](./frontend/src/types.ts)).
 - **`itam-backend/`** — серверное API (`FastAPI` + `PostgreSQL` + `Alembic`): проверка `Telegram.WebApp.initData` (HMAC + защита от replay), защита мест от конкурентных записей на уровне БД, атомарный чекин + XP-журнал, rate limiter (см. [itam-backend/docs/ARCHITECTURE.md](./itam-backend/docs/ARCHITECTURE.md) и [itam-backend/docs/API.md](./itam-backend/docs/API.md)).
-- **`docs/`** — продуктовая аналитика, результаты опроса, структура презентации и текст выступления ([pm_analytics_and_management.md](./docs/pm_analytics_and_management.md), [final_presentation_structure.md](./docs/final_presentation_structure.md), [speaker_script.md](./docs/speaker_script.md)).
+- **`docs/`** — продуктовая аналитика, результаты опроса и структура презентации ([pm_analytics_and_management.md](./docs/pm_analytics_and_management.md), [final_presentation_structure.md](./docs/final_presentation_structure.md)).
 
 ## Данные и сценарий для проверки
 
@@ -30,8 +31,8 @@
 2. **Запись и планы:** добавьте событие в **Мои планы**, запишитесь в 1 клик или подайте заявку с анкетой и проверьте обновление статуса.
 3. **Чекин и `+10 XP`:**
    - убедитесь, что окно чекина открыто (при необходимости обновите в контейнере: `docker compose exec api python -m itam.seed --refresh-checkin`);
-   - организатор с Telegram ID из `ITAM_ADMIN_TELEGRAM_IDS` выпускает чекин-токен (`POST /api/v1/sessions/{session_id}/checkin-tokens`);
-   - участник проходит чекин через QR-сканер на телефоне или ввод токена вручную на ПК и получает `+10 XP` в Паспорте участия.
+   - организатор с Telegram ID из `ITAM_ADMIN_TELEGRAM_IDS` выпускает чекин-токен через кабинет организатора (`OrganizerPage`) или API (`POST /api/v1/sessions/{session_id}/checkin-tokens`);
+   - участник проходит чекин через QR-сканер на телефоне или ввод токена вручную на ПК и получает `+10 XP` и прогресс стикеров в Паспорте участия.
 4. **Сервисы и менторы:** на Главной перейдите к сервисам ITAM или отправьте запрос ментору `ITAM.Alumni`.
 
 ## Запуск фронтенда и backend
